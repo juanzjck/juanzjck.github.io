@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Games – Juan Pablo Salazar</title>
+  <meta name="description" content="Game design and development — mechanics, procedural systems, interactive storytelling." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="sheet">
+      <div class="masthead__bar">
+
+        <a href="index.html" class="brand">
+          <span class="brand__mark">JS</span>
+          <span>
+            <span class="brand__name">Juan Pablo Salazar</span><br>
+            <span class="brand__role">Founding Engineer · New York</span>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="index.html#services">Services</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#decisions">Decisions</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#writing">Writing</a>
+          <a class="btn" href="index.html#contact">Get in touch</a>
+        </nav>
+
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="drawer" class="drawer">
+        <nav>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#decisions">Decisions</a>
+          <a href="index.html#work">Work</a>
+          <a href="index.html#writing">Writing</a>
+          <a href="index.html#contact">Get in touch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="sheet doc-head">
+    <a class="backlink" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+    <div class="intro" style="margin-top:1.25rem">
+      <p class="eyebrow">Side quest</p>
+      <h1 class="h1">Games</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:54ch">Game design and development — mechanics, procedural systems, interactive storytelling.</p>
+      <div class="stats" style="max-width:14rem">
+        <div class="stat">
+          <span class="stat__val">1</span>
+          <span class="stat__label">Project in this lane</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="grid">
+
+      <a class="card will-animate" href="projects/infernal-retribution.html">
+        <div class="card__media">
+        <img src="portada-infernal-retriburion-5-1920x1080.png" alt="Infernal Retribution" loading="lazy">
+        <span class="status status--dev card__stamp">IN DEV</span>
+        <span class="status card__ribbon">Funded · $10K</span>
+        </div>
+        <div class="card__body">
+          <p class="card__kicker">Personal · Design &amp; Development</p>
+          <h3 class="h3">Infernal Retribution</h3>
+          <p class="card__desc">A roguelike descent through Dante's nine circles</p>
+          <div class="chips"><span class="chip">Roguelike</span><span class="chip">Procedural Generation</span><span class="chip">Game Design</span></div>
+          <span class="card__foot">Read case <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="block__head will-animate">
+      <p class="eyebrow">Browse the rest</p>
+    </div>
+    <div class="rows will-animate">
+      <a class="row" href="work-cases.html">
+        <span class="row__name">Work Cases</span>
+        <p class="row__blurb">Products I built as part of an engineering team — Rappi, Factu, YaEsta and freelance clients.</p>
+        <span class="row__meta">
+          <span class="row__count">5 projects</span>
+          <span class="row__go" aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a class="row" href="products.html">
+        <span class="row__name">Products</span>
+        <p class="row__blurb">Things I built and launched myself that people actually use day to day.</p>
+        <span class="row__meta">
+          <span class="row__count">3 projects</span>
+          <span class="row__go" aria-hidden="true">→</span>
+        </span>
+      </a>
+      <a class="row" href="lab.html">
+        <span class="row__name">Lab</span>
+        <p class="row__blurb">Experiments, prototypes and weekend builds. No roadmap, no client — just curiosity.</p>
+        <span class="row__meta">
+          <span class="row__count">4 projects</span>
+          <span class="row__go" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="sheet colophon">
+    <span>&copy; <span id="year"></span> Juan Pablo Salazar Zúñiga</span>
+    <span>New York, NY</span>
+    <span>Set in Instrument Sans &amp; IBM Plex Mono</span>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

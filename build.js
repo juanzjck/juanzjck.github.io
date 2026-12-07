@@ -1,0 +1,387 @@
+#!/usr/bin/env node
+/* ════════════════════════════════════════════════════════════════
+   Static site generator for the portfolio.
+
+     node build.js
+
+   Reads data/projects.js and writes:
+     <category>.html        one index page per category
+     projects/<slug>.html   one detail page per project
+
+   index.html is hand-written and NOT generated.
+
+   Markup targets the classes in assets/site.css. There is no CSS
+   framework — every class used here is authored in that file.
+   ════════════════════════════════════════════════════════════════ */
+
+const fs = require('fs');
+const path = require('path');
+const { categories, projects } = require('./data/projects');
+
+const ROOT = __dirname;
+
+const esc = (s = '') =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const catBySlug = Object.fromEntries(categories.map(c => [c.slug, c]));
+const byCategory = slug => projects.filter(p => p.category === slug);
+const plural = n => (n === 1 ? '' : 's');
+
+/* Status pills carry real state. Anything that isn't a state — a client name,
+   a technique — stays a neutral pill. */
+const LIVE = new Set(['live', 'new']);
+const DEV = new Set(['in dev', 'in development', 'wip']);
+
+function statusClass(badge = '') {
+  const key = String(badge).trim().toLowerCase();
+  if (LIVE.has(key)) return ' status--live';
+  if (DEV.has(key)) return ' status--dev';
+  return '';
+}
+
+/* ─── Shared chrome ─────────────────────────────────────────────── */
+
+function head({ title, description, depth }) {
+  const up = '../'.repeat(depth);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="${up}assets/site.css" rel="stylesheet">
+</head>`;
+}
+
+const NAV = [
+  { label: 'Services',   href: 'index.html#services' },
+  { label: 'Experience', href: 'index.html#experience' },
+  { label: 'Decisions', href: 'index.html#decisions' },
+  { label: 'Work',      href: 'index.html#work' },
+  { label: 'Writing',   href: 'index.html#writing' },
+];
+
+function header({ depth }) {
+  const up = '../'.repeat(depth);
+
+  const links = NAV.map(n => `          <a href="${up}${n.href}">${n.label}</a>`).join('\n');
+
+  return `  <header class="masthead">
+    <div class="sheet">
+      <div class="masthead__bar">
+
+        <a href="${up}index.html" class="brand">
+          <span class="brand__mark">JS</span>
+          <span>
+            <span class="brand__name">Juan Pablo Salazar</span><br>
+            <span class="brand__role">Founding Engineer · New York</span>
+          </span>
+        </a>
+
+        <nav class="nav">
+${links}
+          <a class="btn" href="${up}index.html#contact">Get in touch</a>
+        </nav>
+
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="drawer" class="drawer">
+        <nav>
+${links}
+          <a href="${up}index.html#contact">Get in touch</a>
+        </nav>
+      </div>
+    </div>
+  </header>`;
+}
+
+function footer({ depth }) {
+  const up = '../'.repeat(depth);
+  return `  <footer class="sheet colophon">
+    <span>&copy; <span id="year"></span> Juan Pablo Salazar Zúñiga</span>
+    <span>New York, NY</span>
+    <span>Set in Instrument Sans &amp; IBM Plex Mono</span>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <script src="${up}assets/site.js"></script>
+</body>
+</html>
+`;
+}
+
+/* ─── Card used on category pages ───────────────────────────────── */
+
+function projectCard(p, { depth }) {
+  const up = '../'.repeat(depth);
+  const cat = catBySlug[p.category];
+
+  const imgClass = [
+    p.imageFit === 'contain' ? 'is-contain' : '',
+    p.imagePosition === 'top' ? 'is-top' : '',
+  ].filter(Boolean).join(' ');
+
+  const media = p.image
+    ? `        <img${imgClass ? ` class="${imgClass}"` : ''} src="${up}${p.image}" alt="${esc(p.title)}" loading="lazy">`
+    : `        <div class="card__plate">
+          <span class="mark">${esc(p.title)}</span>
+          <span class="sub">${esc(cat.title)}</span>
+        </div>`;
+
+  const stamp = p.badge
+    ? `\n        <span class="status${statusClass(p.badge)} card__stamp">${esc(p.badge)}</span>`
+    : '';
+
+  const ribbon = p.ribbon
+    ? `\n        <span class="status card__ribbon">${esc(p.ribbon)}</span>`
+    : '';
+
+  const chips = p.tech.slice(0, 3)
+    .map(t => `<span class="chip">${esc(t)}</span>`)
+    .join('');
+
+  const kicker = [p.company || cat.title, p.role].filter(Boolean).join(' · ');
+
+  return `      <a class="card will-animate" href="${up}projects/${p.slug}.html">
+        <div class="card__media">
+${media}${stamp}${ribbon}
+        </div>
+        <div class="card__body">
+          <p class="card__kicker">${esc(kicker)}</p>
+          <h3 class="h3">${esc(p.title)}</h3>
+          <p class="card__desc">${esc(p.tagline)}</p>
+          <div class="chips">${chips}</div>
+          <span class="card__foot">Read case <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>`;
+}
+
+/* ─── Category page ─────────────────────────────────────────────── */
+
+function categoryPage(cat) {
+  const list = byCategory(cat.slug);
+
+  const cards = list.map(p => projectCard(p, { depth: 0 })).join('\n\n');
+
+  const others = categories.filter(c => c.slug !== cat.slug).map(c => {
+    const n = byCategory(c.slug).length;
+    return `      <a class="row" href="${c.slug}.html">
+        <span class="row__name">${esc(c.title)}</span>
+        <p class="row__blurb">${esc(c.blurb)}</p>
+        <span class="row__meta">
+          <span class="row__count">${n} project${plural(n)}</span>
+          <span class="row__go" aria-hidden="true">→</span>
+        </span>
+      </a>`;
+  }).join('\n');
+
+  return `${head({ title: `${cat.title} – Juan Pablo Salazar`, description: cat.blurb, depth: 0 })}
+<body>
+
+${header({ depth: 0 })}
+
+  <section class="sheet doc-head">
+    <a class="backlink" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+    <div class="intro" style="margin-top:1.25rem">
+      <p class="eyebrow">${esc(cat.kicker)}</p>
+      <h1 class="h1">${esc(cat.title)}</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:54ch">${esc(cat.blurb)}</p>
+      <div class="stats" style="max-width:14rem">
+        <div class="stat">
+          <span class="stat__val">${list.length}</span>
+          <span class="stat__label">Project${plural(list.length)} in this lane</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="grid">
+
+${cards}
+
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="block__head will-animate">
+      <p class="eyebrow">Browse the rest</p>
+    </div>
+    <div class="rows will-animate">
+${others}
+    </div>
+  </section>
+
+${footer({ depth: 0 })}`;
+}
+
+/* ─── Project detail page ───────────────────────────────────────── */
+
+function projectPage(p) {
+  const cat = catBySlug[p.category];
+  const siblings = byCategory(p.category);
+  const idx = siblings.findIndex(s => s.slug === p.slug);
+  const prev = siblings[idx - 1];
+  const next = siblings[idx + 1];
+
+  const spec = [
+    p.role && ['Role', p.role],
+    p.company && ['Context', p.company],
+    p.period && ['Timeline', p.period],
+    ...(p.meta || []),
+  ].filter(Boolean).map(([k, v]) =>
+    `      <div>
+        <dt>${esc(k)}</dt>
+        <dd>${esc(v)}</dd>
+      </div>`
+  ).join('\n');
+
+  const imgClass = [
+    p.imageFit === 'contain' ? 'is-contain' : '',
+    p.imagePosition === 'top' ? 'is-top' : '',
+  ].filter(Boolean).join(' ');
+
+  const shot = p.image
+    ? `  <section class="sheet will-animate">
+    <figure class="shot">
+      <img${imgClass ? ` class="${imgClass}"` : ''} src="../${p.image}" alt="${esc(p.title)}">
+    </figure>
+  </section>\n\n`
+    : '';
+
+  const award = p.award
+    ? `      <div class="notice will-animate">
+        <div>
+          <p>${esc(p.award.title)}</p>
+          <p>${esc(p.award.text)}</p>
+        </div>
+      </div>\n\n`
+    : '';
+
+  const body = p.sections.map(s =>
+    `      <section class="will-animate">
+        <h2>${esc(s.heading)}</h2>
+        <ul>
+${s.bullets.map(b => `          <li><span>${esc(b)}</span></li>`).join('\n')}
+        </ul>
+      </section>`
+  ).join('\n\n');
+
+  // Leader dots need a figure on the right to lead to; a bare stack of tools
+  // reads better as chips.
+  const techChips = p.tech
+    .map(t => `<span class="chip">${esc(t)}</span>`)
+    .join('');
+
+  const links = p.links.length
+    ? p.links.map(l => {
+        const icon = l.icon.startsWith('fa-brands') ? l.icon : `fa-solid ${l.icon}`;
+        return `          <a class="btn" href="${l.url}" target="_blank" rel="noopener">
+            <i class="${icon}" aria-hidden="true"></i> ${esc(l.label)}
+          </a>`;
+      }).join('\n')
+    : `          <p class="card__desc" style="margin:0">Private project — the code and the product stay with the client.</p>`;
+
+  const status = p.badge
+    ? `\n        <span class="status${statusClass(p.badge)}">${esc(p.badge)}</span>`
+    : '';
+
+  const navPair = (item, dir) => {
+    if (!item) return `      <span></span>`;
+    const isNext = dir === 'next';
+    return `      <a href="${item.slug}.html"${isNext ? ' class="next"' : ''}>
+        <span class="dir">${isNext ? 'Next' : 'Previous'}</span>
+        <span class="to">${esc(item.title)}</span>
+      </a>`;
+  };
+
+  return `${head({ title: `${p.title} – Juan Pablo Salazar`, description: p.tagline, depth: 1 })}
+<body>
+
+${header({ depth: 1 })}
+
+  <section class="sheet doc-head">
+    <a class="backlink" href="../${cat.slug}.html"><span aria-hidden="true">←</span> ${esc(cat.title)}</a>
+    <div class="intro" style="margin-top:1.25rem">
+      <div class="hero__status">
+        <span class="status">${esc(cat.title)}</span>${status}
+      </div>
+      <h1 class="h1">${esc(p.title)}</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:48ch">${esc(p.tagline)}</p>
+      <dl class="spec">
+${spec}
+      </dl>
+    </div>
+  </section>
+
+${shot}  <section class="sheet block">
+    <div class="case">
+
+      <div>
+${award}      <section class="will-animate">
+          <h2>Overview</h2>
+          <p>${esc(p.summary)}</p>
+        </section>
+
+${body}
+      </div>
+
+      <aside>
+        <div class="panel will-animate">
+          <p class="panel__title">Built with</p>
+          <div class="chips">${techChips}</div>
+        </div>
+
+        <div class="panel will-animate">
+          <p class="panel__title">Links</p>
+${links}
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="block__head will-animate" style="margin-bottom:0">
+      <p class="eyebrow">More in ${esc(cat.title)}</p>
+    </div>
+    <div class="pager will-animate">
+${navPair(prev, 'prev')}
+${navPair(next, 'next')}
+    </div>
+    <div class="btn-row will-animate" style="margin-top:1rem">
+      <a class="btn btn--ghost" href="../${cat.slug}.html">All ${esc(cat.title)}</a>
+    </div>
+  </section>
+
+${footer({ depth: 1 })}`;
+}
+
+
+/* ─── Run ───────────────────────────────────────────────────────── */
+
+fs.mkdirSync(path.join(ROOT, 'projects'), { recursive: true });
+
+let count = 0;
+for (const cat of categories) {
+  fs.writeFileSync(path.join(ROOT, `${cat.slug}.html`), categoryPage(cat));
+  console.log(`  ✓ ${cat.slug}.html`);
+  count++;
+}
+for (const p of projects) {
+  fs.writeFileSync(path.join(ROOT, 'projects', `${p.slug}.html`), projectPage(p));
+  console.log(`  ✓ projects/${p.slug}.html`);
+  count++;
+}
+
+console.log(`\n${count} pages written.`);

@@ -1,0 +1,102 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Personal portfolio site for Juan Pablo Salazar, served by GitHub Pages from `master` at the repo root (`juanzjck.github.io`). No package.json, no dependencies, no test suite, no build toolchain beyond a single Node script.
+
+**There is no CSS framework.** Every class in the markup is authored in `assets/site.css`. Google Fonts (Instrument Sans + IBM Plex Mono) and Font Awesome load from CDNs; nothing else does.
+
+## Build
+
+```bash
+node build.js     # regenerate all category + project pages
+```
+
+The generator is idempotent; it overwrites its outputs every run. There is no dev server — open the HTML files directly, or serve the root with any static server (e.g. `python3 -m http.server`).
+
+## Architecture
+
+**`data/projects.js` is the single source of truth.** It exports `categories` and `projects`. Editing a project's copy, tech list, links, or images means editing this file and re-running `node build.js` — never editing generated HTML.
+
+**`build.js` generates two page types from that data:**
+
+- `<category>.html` at the root — one per entry in `categories` (`work-cases.html`, `products.html`, `lab.html`, `games.html`). Each lists the projects whose `category` matches its `slug`.
+- `projects/<slug>.html` — one per project, with prev/next links derived from position within its category.
+
+Both are shared-chrome compositions: `head()`, `header()`, `footer()`, and `projectCard()` are the reusable pieces. Every one of them takes a `depth` argument (0 for root pages, 1 for `projects/`) used to build `../` prefixes — pass it correctly or asset and nav links break on detail pages.
+
+**`index.html` is hand-written and NOT generated.** `build.js` never touches it. It duplicates a handful of project cards by hand and links into `projects/*.html`; when a project slug changes, those links must be updated manually. Keep its header/footer markup in sync with the strings in `build.js` if the shared chrome changes.
+
+**`assets/site.css` + `assets/site.js` are shared by every page**, generated and hand-written alike. `site.js` is DOM-guarded throughout (`getElementById` + `?.`) and does four things only: the footer year, the mobile drawer, the `.will-animate` → `.is-in` scroll reveal, and back-to-top. Nothing on the page depends on JS to be readable.
+
+### Design system
+
+The direction is a **control surface**: precise light UI, layered neutral surfaces, one accent, and data that reads as instrumentation. It exists to make the case for judgment and seniority, not just output.
+
+- **One accent.** `--accent` (deep teal `#0E7C66`) is the only chroma in the system. `--live` / `--dev` / `--closed` are *status* colors reserved for real state and always shipped with a text label inside `.status` — never color alone, never reused as decoration. Categories are distinguished by label, never by hue.
+- **`.panel` is the base surface** — `--surface` on a 1px `--line` border at `--r` radius, no heavy shadow. `--shadow` appears only on hover. Depth comes from layering and borders, not drop shadows.
+- **Tabular figures everywhere numbers appear** (`.stat__val`, `.tool__yrs`, `.matrix .when`) via IBM Plex Mono + `tabular-nums`. Prose is Instrument Sans.
+
+Five components carry the argument, and each is built from facts already in `data/projects.js` — **do not add a row or a card that isn't sourced from real work**:
+
+- **`.top-card` in `.tier` (Top projects)** — the four projects with a real signal behind them: users (CajaSmart), funding (Infernal Retribution), a live build (PartGram), and a post-mortem (Yapa). Every card is *What I led* → *Where it stands*, and the "led" block carries the same accent rail as a decision's call. A card only belongs here if it has a signal a hiring manager would recognise; it is not a favourites list. Cards without a case page render as `<article>` rather than `<a>` and end in a muted note instead of a link.
+
+- **`.ticket` (Services)** — the services as an itemized work order, the subject's own artifact (invoicing, POS). Each `.line` is a service; where a receipt would print a price it prints the shipped case that proves it, linked. No line without a case behind it. Perforations are a CSS `mask`, so the hairline edge comes from `drop-shadow` on `.ticket-wrap` (a border would be masked away). It "prints" once on reveal with a stepped `clip-path` animation — the page's one orchestrated moment after the hero.
+- **`.matrix` (Scope, inside Experience)** — a binary ownership table, one row per role in chronological order, columns for code / interface / product / team. It is deliberately *not* a chart: there are no magnitudes in the data, only owned-or-not, so cells are `.cell` / `.cell--on` with `aria-label`s, a `<caption>`, and a visible legend. Each role row also carries a `.did` line: what shipped in that seat, taken from the project's data.
+- **`.decision` (Decisions)** — Context → The call → Result. `.call` gets the accent rail because the judgment is the point of the card.
+- **`.principle` (How I work)** — three operating principles. Marked with a short accent rule, **not** 01/02/03; they are not a sequence and numbering them would imply order that isn't there.
+
+Motion is scarce: the hero runs one staggered load sequence (`.intro > *`, pure CSS, no JS), everything else gets a single quiet fade-up via `.will-animate` → `.is-in`. `prefers-reduced-motion` disables all animation and transitions globally — new animation should rely on that blanket rule rather than adding its own query.
+
+### Hero particle field (`#heroCanvas`)
+
+A drifting particle network behind the hero, with links between near neighbours and a pull toward the cursor. Lives in `site.js`, drawn on `<canvas id="heroCanvas">` inside `.hero-wrap`.
+
+- **Scoped to the hero, not the window.** `.hero-wrap` is the positioning context so the canvas bleeds full width while `.hero` stays on the sheet grid at `z-index: 1`. The canvas is `pointer-events: none` and `aria-hidden` — it must never eat a click.
+- **Sized from `getBoundingClientRect()` × DPR** (capped at 2), with `ctx.setTransform(dpr,...)` so drawing code stays in CSS pixels and the render is sharp on retina. Resizing is debounced.
+- **Skipped entirely under `prefers-reduced-motion`,** and the rAF loop is parked by an IntersectionObserver whenever the hero is off screen.
+- **Line drawing is batched.** ~100 particles is ~5,000 pairs per frame; a `beginPath`/`stroke` per pair is thousands of draw calls. Pairs are rejected on *squared* distance (no `sqrt` on the misses), then bucketed into 4 opacity tiers and stroked as one path each — 4 draw calls per frame instead of thousands. Keep that shape if you touch it.
+- Colors come from the tokens (ink, one accent in four). A rainbow `hsl()` fill would break the one-accent rule and vanish against the light hero.
+
+### Parallax bands (`.band`)
+
+Full-bleed dividers between text blocks on `index.html`. Each is an `<a>` to a case, so the divider surfaces work instead of decorating. Three of them; more would be noise.
+
+- **Geometry:** `.band__media` is `top:-30%; height:160%` inside an `overflow:hidden` band. That 30% of slack above and below is what the parallax travels through — keep it larger than the ±10% in the `band-pan` keyframes or an edge will show.
+- **Two paths, one set of keyframes.** Chrome/Edge run it from CSS (`animation-timeline: view()`), entirely off the main thread. `site.js` detects `CSS.supports('animation-timeline: view()')` and only installs the rAF fallback when it's missing — it observes bands with IntersectionObserver so offscreen ones cost nothing. Change the travel distance in **both** places.
+- **The scrim is not optional.** These are full-page product screenshots that carry their own typography; left bright they compete with the caption and read as a second website. The image is pushed back (`grayscale(.55) brightness(.85)`) and `.band__scrim` lays a base tint across the whole band, going near-opaque over the bottom 30% where the caption sits. That's what makes one scrim work over both a light shot (PartGram) and dark key art (the game).
+
+**Band images are generated, not the originals.** `assets/band-*.jpg` are cropped-and-resampled from the full-page PNG exports: the band only ever shows the top ~460px, so shipping a 3024×10038 PNG sends ~5MB no one sees. The three JPEGs total 308KB against 10.2MB of source. Regenerate with Pillow — resize to 1600 wide, crop the top 42% of that width for tall shots, save JPEG q80 progressive. If you add a band, run the source through the same step; do not point `.band__media img` at a raw export.
+
+Anchor targets rely on `[id] { scroll-margin-top: 5.5rem }` to clear the sticky masthead.
+
+**When renaming a class, grep the generated HTML.** `build.js` writes class names as strings, so a CSS rename fails silently there:
+`grep -rhoE 'class="(old-name)[^"]*"' --include="*.html" .` should come back empty after a rebuild.
+
+### Project schema
+
+Fields consumed by `build.js` (per project in `data/projects.js`):
+
+- Required: `slug`, `category`, `title`, `tagline`, `summary`, `sections` (`{heading, bullets[]}`), `tech[]`, `links[]` (`{label, url, icon}` — empty array renders a "Private project" chip).
+- Optional: `company`, `role`, `period`, `meta` (extra `[key, value]` pairs for the spec list), `image` (path relative to repo root), `imageFit: 'contain'`, `imagePosition: 'top'`, `badge`, `ribbon`, `award` (`{title, text}`).
+- `badge` renders as a `.status` pill. `statusClass()` in `build.js` maps the value to a state — `LIVE`/`NEW` → `--live`, `IN DEV` → `--dev` — and anything else (a client name, a technique) stays a neutral pill. Add new state words to the `LIVE`/`DEV` sets rather than hard-coding a class.
+- Carried in the data but no longer read by `build.js`: `badgeClass`, `hero`, and each category's `accent` / `gradient`. Harmless; delete if you touch those entries. With no `image`, a project card falls back to `.card__plate` — the title on a blueprint grid.
+
+Images live at the repo root (e.g. `MiTienda.png`); `build.js` prefixes them with the correct `../` per page depth.
+
+Icons are Font Awesome 6 class names. `links[].icon` may be a bare `fa-*` solid name or a full `fa-brands fa-*` string — the generator detects the `fa-brands` prefix and skips adding `fa-solid`.
+
+### Adding a project
+
+1. Append an entry to `projects` in `data/projects.js` with a unique `slug` and an existing `category` slug.
+2. Drop any screenshot at the repo root, reference it by filename in `image`.
+3. `node build.js`.
+4. Optionally hand-add a card to `index.html` if it should be featured on the home page.
+
+## Conventions
+
+- Generated files (`work-cases.html`, `products.html`, `lab.html`, `games.html`, `projects/*.html`) are committed to git — GitHub Pages serves them directly. Commit build output alongside data changes.
+- All user-facing strings are escaped through `esc()` in `build.js`; keep new interpolations wrapped.
+- Icons are used sparingly and only where they carry meaning (brand marks, external-link affordances). Structure is communicated by type and rules, not by iconography.

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Encarguito – Encomiendas – Juan Pablo Salazar</title>
+  <meta name="description" content="Courier platform with real-time order tracking" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="../assets/site.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="sheet">
+      <div class="masthead__bar">
+
+        <a href="../index.html" class="brand">
+          <span class="brand__mark">JS</span>
+          <span>
+            <span class="brand__name">Juan Pablo Salazar</span><br>
+            <span class="brand__role">Founding Engineer · New York</span>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#writing">Writing</a>
+          <a class="btn" href="../index.html#contact">Get in touch</a>
+        </nav>
+
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="drawer" class="drawer">
+        <nav>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#writing">Writing</a>
+          <a href="../index.html#contact">Get in touch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="sheet doc-head">
+    <a class="backlink" href="../work-cases.html"><span aria-hidden="true">←</span> Work Cases</a>
+    <div class="intro" style="margin-top:1.25rem">
+      <div class="hero__status">
+        <span class="status">Work Cases</span>
+        <span class="status">Freelance</span>
+      </div>
+      <h1 class="h1">Mi Encarguito – Encomiendas</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:48ch">Courier platform with real-time order tracking</p>
+      <dl class="spec">
+      <div>
+        <dt>Role</dt>
+        <dd>Front-End Developer</dd>
+      </div>
+      <div>
+        <dt>Context</dt>
+        <dd>Freelance</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>Freelance</dd>
+      </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sheet will-animate">
+    <figure class="shot">
+      <img src="../miEncarguito.png" alt="Mi Encarguito – Encomiendas">
+    </figure>
+  </section>
+
+  <section class="sheet block">
+    <div class="case">
+
+      <div>
+      <section class="will-animate">
+          <h2>Overview</h2>
+          <p>A courier and parcel platform. I built the interface operators and customers use to manage orders and follow deliveries as they happen.</p>
+        </section>
+
+      <section class="will-animate">
+        <h2>What I built</h2>
+        <ul>
+          <li><span>Order management screens for creating, editing and tracking shipments.</span></li>
+          <li><span>Real-time tracking views that stay readable on low-end mobile devices.</span></li>
+          <li><span>Responsive, performance-conscious pages across the whole flow.</span></li>
+        </ul>
+      </section>
+      </div>
+
+      <aside>
+        <div class="panel will-animate">
+          <p class="panel__title">Built with</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">Responsive UI</span><span class="chip">Real-time</span></div>
+        </div>
+
+        <div class="panel will-animate">
+          <p class="panel__title">Links</p>
+          <a class="btn" href="https://encomiendas.miencarguito.com/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit Mi Encarguito
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="block__head will-animate" style="margin-bottom:0">
+      <p class="eyebrow">More in Work Cases</p>
+    </div>
+    <div class="pager will-animate">
+      <a href="yaesta.html">
+        <span class="dir">Previous</span>
+        <span class="to">YaEsta.com</span>
+      </a>
+      <a href="fz-seguros.html" class="next">
+        <span class="dir">Next</span>
+        <span class="to">FZ Seguros</span>
+      </a>
+    </div>
+    <div class="btn-row will-animate" style="margin-top:1rem">
+      <a class="btn btn--ghost" href="../work-cases.html">All Work Cases</a>
+    </div>
+  </section>
+
+  <footer class="sheet colophon">
+    <span>&copy; <span id="year"></span> Juan Pablo Salazar Zúñiga</span>
+    <span>New York, NY</span>
+    <span>Set in Instrument Sans &amp; IBM Plex Mono</span>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What To Watch – Juan Pablo Salazar</title>
+  <meta name="description" content="Movie discovery without the twenty-minute scroll" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="../assets/site.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="sheet">
+      <div class="masthead__bar">
+
+        <a href="../index.html" class="brand">
+          <span class="brand__mark">JS</span>
+          <span>
+            <span class="brand__name">Juan Pablo Salazar</span><br>
+            <span class="brand__role">Founding Engineer · New York</span>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#writing">Writing</a>
+          <a class="btn" href="../index.html#contact">Get in touch</a>
+        </nav>
+
+        <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="drawer" class="drawer">
+        <nav>
+          <a href="../index.html#services">Services</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#writing">Writing</a>
+          <a href="../index.html#contact">Get in touch</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="sheet doc-head">
+    <a class="backlink" href="../lab.html"><span aria-hidden="true">←</span> Lab</a>
+    <div class="intro" style="margin-top:1.25rem">
+      <div class="hero__status">
+        <span class="status">Lab</span>
+      </div>
+      <h1 class="h1">What To Watch</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:48ch">Movie discovery without the twenty-minute scroll</p>
+      <dl class="spec">
+      <div>
+        <dt>Role</dt>
+        <dd>Developer</dd>
+      </div>
+      <div>
+        <dt>Context</dt>
+        <dd>Personal</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>2024</dd>
+      </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sheet will-animate">
+    <figure class="shot">
+      <img src="../WhatTowatch.png" alt="What To Watch">
+    </figure>
+  </section>
+
+  <section class="sheet block">
+    <div class="case">
+
+      <div>
+      <section class="will-animate">
+          <h2>Overview</h2>
+          <p>A small React app for finding a movie by preference instead of by endless scrolling. Built to keep the UI clean and the search instant.</p>
+        </section>
+
+      <section class="will-animate">
+        <h2>What it does</h2>
+        <ul>
+          <li><span>Discover movies filtered by your preferences.</span></li>
+          <li><span>Search across titles with immediate feedback.</span></li>
+          <li><span>Deliberately minimal UI — no autoplay, no carousels, no noise.</span></li>
+        </ul>
+      </section>
+      </div>
+
+      <aside>
+        <div class="panel will-animate">
+          <p class="panel__title">Built with</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span></div>
+        </div>
+
+        <div class="panel will-animate">
+          <p class="panel__title">Links</p>
+          <a class="btn" href="https://what-to-watch-apxnnvxec-juanzjcks-projects.vercel.app/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View project
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="sheet block">
+    <div class="block__head will-animate" style="margin-bottom:0">
+      <p class="eyebrow">More in Lab</p>
+    </div>
+    <div class="pager will-animate">
+      <a href="plantscanner.html">
+        <span class="dir">Previous</span>
+        <span class="to">PlantScanner</span>
+      </a>
+      <a href="product-management.html" class="next">
+        <span class="dir">Next</span>
+        <span class="to">Products Management</span>
+      </a>
+    </div>
+    <div class="btn-row will-animate" style="margin-top:1rem">
+      <a class="btn btn--ghost" href="../lab.html">All Lab</a>
+    </div>
+  </section>
+
+  <footer class="sheet colophon">
+    <span>&copy; <span id="year"></span> Juan Pablo Salazar Zúñiga</span>
+    <span>New York, NY</span>
+    <span>Set in Instrument Sans &amp; IBM Plex Mono</span>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>
