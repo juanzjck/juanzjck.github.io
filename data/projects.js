@@ -269,6 +269,41 @@ const projects = [
 
   /* ─────────────── LAB ─────────────── */
   {
+    slug: 'partgram-video-scoring',
+    category: 'lab',
+    title: 'PartGram Video Scoring',
+    tagline: 'Deciding which creator videos deserve ad budget — before any is spent',
+    company: 'PartGram · Capstone',
+    role: 'Creator & Engineer',
+    period: '2026',
+    badge: 'Claude Vision',
+    meta: [['Part of', 'PartGram']],
+    summary:
+      'On PartGram, brands pay creators to post Instagram Reels, and the best organic performers then get paid ad budget. This project uses Claude to make that scale / don\'t-scale call before any budget goes out — and measures whether the call would have hit the brand\'s target customer-acquisition cost.',
+    sections: [
+      {
+        heading: 'How the pipeline works',
+        bullets: [
+          'A FastAPI service takes a video to keyframes and a Whisper transcript, then has Claude vision score it against the brand brief.',
+          'A review card puts the recommendation in front of a person: the model recommends, a reviewer decides, and every decision is logged.',
+          'A collector pulls real Instagram reels, metrics and comments into the same dataset shape the pipeline reads.',
+          'It started as a prompt-engineering study — five prompts scored against a rubric — and the winning prompt carried into the service.',
+        ],
+      },
+      {
+        heading: 'Calls built into the code',
+        bullets: [
+          'Blank is not zero: a metric Instagram doesn\'t return renders as "not available", never as 0.',
+          'A rule guard overrides the model — under 48 hours old, under 1,000 reach, or a missing core metric goes to a human.',
+          'Transcripts, on-screen text and comments are delimited, scanned and redacted for prompt injection before scoring.',
+          'Real outcomes are locked with a hash before any score is viewed, so the evaluation can\'t be tuned to the answer.',
+        ],
+      },
+    ],
+    tech: ['Claude', 'Python', 'FastAPI', 'Whisper', 'Instagram Graph API'],
+    links: [{ label: 'View repo', url: 'https://github.com/juanzjck/instagram-video-scoring-to-scale-with-ads', icon: 'fa-brands fa-github' }],
+  },
+  {
     slug: 'plantscanner',
     category: 'lab',
     title: 'PlantScanner',
