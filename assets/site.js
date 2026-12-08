@@ -257,3 +257,41 @@ if (toTop) {
   }, { passive: true });
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
+
+// ─── "Now" carousel ─────────────────────────────
+// The track is a native scroll-snap row: swipe, trackpad and keyboard all work
+// without this. JS only adds prev/next buttons and the "1 / 3" counter, and
+// reads the current slide from an IntersectionObserver rather than scroll math.
+const nowTrack = document.getElementById('nowTrack');
+if (nowTrack && 'IntersectionObserver' in window) {
+  const slides = [...nowTrack.querySelectorAll('.slide')];
+  const prev = document.getElementById('nowPrev');
+  const next = document.getElementById('nowNext');
+  const index = document.getElementById('nowIndex');
+  let current = 0;
+
+  document.querySelector('.now__controls')?.removeAttribute('hidden');
+
+  const go = (i) => {
+    const target = slides[Math.max(0, Math.min(i, slides.length - 1))];
+    nowTrack.scrollTo({
+      left: target.offsetLeft - nowTrack.offsetLeft,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    });
+  };
+
+  prev?.addEventListener('click', () => go(current - 1));
+  next?.addEventListener('click', () => go(current + 1));
+
+  const nowObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      current = slides.indexOf(e.target);
+      if (index) index.textContent = current + 1;
+      if (prev) prev.disabled = current === 0;
+      if (next) next.disabled = current === slides.length - 1;
+    });
+  }, { root: nowTrack, threshold: 0.6 });
+
+  slides.forEach(s => nowObserver.observe(s));
+}

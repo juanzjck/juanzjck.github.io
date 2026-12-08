@@ -4,10 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PlantScanner – Juan Pablo Salazar</title>
-  <meta name="description" content="Point your camera at a plant, find out what it is" />
+  <meta name="description" content="A computer-vision system that detects plants from a photo and retrieves information about them, with a backend supporting a mobile app. I led a team of 3 engineers across research, development and delivery." />
+  <link rel="canonical" href="https://juanzjck.github.io/projects/plantscanner.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Juan Pablo Salazar">
+  <meta property="og:title" content="PlantScanner – Juan Pablo Salazar">
+  <meta property="og:description" content="A computer-vision system that detects plants from a photo and retrieves information about them, with a backend supporting a mobile app. I led a team of 3 engineers across research, development and delivery.">
+  <meta property="og:url" content="https://juanzjck.github.io/projects/plantscanner.html">
+  <meta property="og:image" content="https://juanzjck.github.io/assets/og/plantscanner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PlantScanner – Juan Pablo Salazar">
+  <meta name="twitter:description" content="A computer-vision system that detects plants from a photo and retrieves information about them, with a backend supporting a mobile app. I led a team of 3 engineers across research, development and delivery.">
+  <meta name="twitter:image" content="https://juanzjck.github.io/assets/og/plantscanner.jpg">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link href="../assets/site.css" rel="stylesheet">
@@ -22,16 +40,18 @@
           <span class="brand__mark">JS</span>
           <span>
             <span class="brand__name">Juan Pablo Salazar</span><br>
-            <span class="brand__role">Founding Engineer · New York</span>
+            <span class="brand__role">Software Engineer · New York</span>
           </span>
         </a>
 
         <nav class="nav">
-          <a href="../index.html#services">Services</a>
+          <a href="../index.html#strengths">What I bring</a>
           <a href="../index.html#experience">Experience</a>
           <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#deployed">With customers</a>
           <a href="../index.html#work">Work</a>
           <a href="../index.html#writing">Writing</a>
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a class="btn" href="../index.html#contact">Get in touch</a>
         </nav>
 
@@ -42,11 +62,13 @@
 
       <div id="drawer" class="drawer">
         <nav>
-          <a href="../index.html#services">Services</a>
+          <a href="../index.html#strengths">What I bring</a>
           <a href="../index.html#experience">Experience</a>
           <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#deployed">With customers</a>
           <a href="../index.html#work">Work</a>
           <a href="../index.html#writing">Writing</a>
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a href="../index.html#contact">Get in touch</a>
         </nav>
       </div>
@@ -65,15 +87,15 @@
       <dl class="spec">
       <div>
         <dt>Role</dt>
-        <dd>Full-Stack Developer</dd>
+        <dd>Team Lead &amp; Project Manager</dd>
       </div>
       <div>
         <dt>Context</dt>
-        <dd>Personal</dd>
+        <dd>Side project</dd>
       </div>
       <div>
         <dt>Timeline</dt>
-        <dd>2021</dd>
+        <dd>Sep 2021 – Jan 2022</dd>
       </div>
       </dl>
     </div>
@@ -81,7 +103,7 @@
 
   <section class="sheet will-animate">
     <figure class="shot">
-      <img src="../PlanScanner.png" alt="PlantScanner">
+      <img src="../assets/shots/plantscanner.webp" width="1600" height="828" alt="PlantScanner" fetchpriority="high">
     </figure>
   </section>
 
@@ -91,14 +113,14 @@
       <div>
       <section class="will-animate">
           <h2>Overview</h2>
-          <p>Plant identification from a single photo. Built to learn how a computer-vision service behaves once it sits behind a real app with a real API and a real database.</p>
+          <p>A computer-vision system that detects plants from a photo and retrieves information about them, with a backend supporting a mobile app. I led a team of 3 engineers across research, development and delivery.</p>
         </section>
 
       <section class="will-animate">
         <h2>How it is put together</h2>
         <ul>
+          <li><span>A reinforcement-learning algorithm for plant detection, reaching 95%+ accuracy, including human validation.</span></li>
           <li><span>React Native client that captures the photo and shows the match.</span></li>
-          <li><span>Azure Cognitive Services for image recognition.</span></li>
           <li><span>Node.js GraphQL API in front of MongoDB for plant data and scan history.</span></li>
           <li><span>A separate admin front-end for curating the plant catalog.</span></li>
         </ul>
@@ -108,7 +130,7 @@
       <aside>
         <div class="panel will-animate">
           <p class="panel__title">Built with</p>
-          <div class="chips"><span class="chip">Azure AI</span><span class="chip">React Native</span><span class="chip">GraphQL</span><span class="chip">Node.js</span><span class="chip">MongoDB</span></div>
+          <div class="chips"><span class="chip">Reinforcement learning</span><span class="chip">Computer vision</span><span class="chip">React Native</span><span class="chip">GraphQL</span><span class="chip">Node.js</span></div>
         </div>
 
         <div class="panel will-animate">

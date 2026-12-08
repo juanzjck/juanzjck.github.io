@@ -10,7 +10,7 @@
   --inset:     #F0F2F5;
   --ink:       #0C1116;
   --ink-2:     #414B57;
-  --muted:     #6B7683;
+  --muted:     #636E7B;   /* AA: 4.8:1 on --bg, 5.2:1 on --surface, 4.6:1 on --inset */
   --line:      #E3E7EC;
   --line-2:    #CBD2DB;
 
@@ -54,7 +54,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
+/* height:auto lets width/height attributes reserve the box (no layout shift)
+   without fixing the rendered height; class rules that set a height win. */
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 
 [id] { scroll-margin-top: 5.5rem; }
@@ -338,6 +340,113 @@ a { color: inherit; }
   border-radius: var(--r);
   border: 1px solid var(--line);
 }
+
+/* ─── Now: recent-projects carousel ──────────────────────────────
+   A native scroll-snap row. The next slide peeks in at the edge so
+   it reads as "there's more" without dots or autoplay. */
+
+.block--tight { padding-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+
+.now__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.now__head .h2 { margin: 0; }
+.now__controls { display: flex; align-items: center; gap: .5rem; flex: none; }
+.now__controls[hidden] { display: none; }
+.now__count {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-right: .35rem;
+}
+.now__btn {
+  width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.now__btn:hover:not(:disabled) { border-color: var(--ink); box-shadow: var(--shadow); }
+.now__btn:disabled { color: var(--line-2); cursor: default; }
+
+.now__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: .25rem;
+}
+.now__track::-webkit-scrollbar { display: none; }
+@media (min-width: 800px) { .now__track { grid-auto-columns: 88%; } }
+
+.slide {
+  scroll-snap-align: start;
+  display: grid;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+@media (min-width: 800px) { .slide { grid-template-columns: 1.35fr 1fr; } }
+.slide:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.slide:hover .slide__go .arr { transform: translateX(3px); }
+
+.slide__media { aspect-ratio: 16 / 10; background: var(--inset); border-bottom: 1px solid var(--line); overflow: hidden; }
+@media (min-width: 800px) { .slide__media { aspect-ratio: auto; min-height: 22rem; border-bottom: 0; border-right: 1px solid var(--line); } }
+.slide__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+.slide__body { display: flex; flex-direction: column; gap: .75rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.slide__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.slide__role { font-family: var(--mono); font-size: .64rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.slide__title { font-size: var(--step-3); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; margin: .25rem 0 0; }
+.slide__text { margin: 0; color: var(--ink-2); max-width: 44ch; }
+
+/* What kind of product it is — one icon, in the accent wash */
+.slide__title { display: flex; align-items: center; gap: .7rem; }
+.slide__icon {
+  flex: none;
+  width: 2.6rem; height: 2.6rem;
+  display: grid; place-items: center;
+  border-radius: var(--r-s);
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+/* Stack: icon + label, never an icon on its own */
+.slide__stack { list-style: none; margin: .25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.slide__stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--ink-2);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  padding: .3rem .55rem;
+}
+.slide__stack i { font-size: .85rem; color: var(--ink); width: 1em; text-align: center; }
+
+.now__btn i { font-size: .9rem; }
+.slide__go { margin-top: auto; padding-top: .5rem; display: flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 500; color: var(--accent); }
+.slide__go .arr { transition: transform .15s ease; }
 
 /* ─── Services: the work order ───────────────────────────────────
    The services read as an itemized ticket — the subject's own
@@ -947,6 +1056,8 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 .shot { margin: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); }
 .shot img { width: 100%; }
 .shot img.is-contain { object-fit: contain; padding: 2rem; }
+.shot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+.shot figcaption { padding: .8rem 1.1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 
 .case { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
 @media (min-width: 940px) { .case { grid-template-columns: 1.6fr .7fr; align-items: start; } }

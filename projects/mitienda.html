@@ -4,10 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MiTienda – Juan Pablo Salazar</title>
-  <meta name="description" content="Ads &amp; Sponsorships surfaces for Rappi's merchant storefront" />
+  <meta name="description" content="MiTienda is Rappi's storefront for merchants in Ecuador. I worked on the Ads &amp; Sponsorships area — the surfaces where partners promote their products inside the app." />
+  <link rel="canonical" href="https://juanzjck.github.io/projects/mitienda.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Juan Pablo Salazar">
+  <meta property="og:title" content="MiTienda – Juan Pablo Salazar">
+  <meta property="og:description" content="MiTienda is Rappi's storefront for merchants in Ecuador. I worked on the Ads &amp; Sponsorships area — the surfaces where partners promote their products inside the app.">
+  <meta property="og:url" content="https://juanzjck.github.io/projects/mitienda.html">
+  <meta property="og:image" content="https://juanzjck.github.io/assets/og/mitienda.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MiTienda – Juan Pablo Salazar">
+  <meta name="twitter:description" content="MiTienda is Rappi's storefront for merchants in Ecuador. I worked on the Ads &amp; Sponsorships area — the surfaces where partners promote their products inside the app.">
+  <meta name="twitter:image" content="https://juanzjck.github.io/assets/og/mitienda.jpg">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link href="../assets/site.css" rel="stylesheet">
@@ -22,16 +40,18 @@
           <span class="brand__mark">JS</span>
           <span>
             <span class="brand__name">Juan Pablo Salazar</span><br>
-            <span class="brand__role">Founding Engineer · New York</span>
+            <span class="brand__role">Software Engineer · New York</span>
           </span>
         </a>
 
         <nav class="nav">
-          <a href="../index.html#services">Services</a>
+          <a href="../index.html#strengths">What I bring</a>
           <a href="../index.html#experience">Experience</a>
           <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#deployed">With customers</a>
           <a href="../index.html#work">Work</a>
           <a href="../index.html#writing">Writing</a>
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a class="btn" href="../index.html#contact">Get in touch</a>
         </nav>
 
@@ -42,11 +62,13 @@
 
       <div id="drawer" class="drawer">
         <nav>
-          <a href="../index.html#services">Services</a>
+          <a href="../index.html#strengths">What I bring</a>
           <a href="../index.html#experience">Experience</a>
           <a href="../index.html#decisions">Decisions</a>
+          <a href="../index.html#deployed">With customers</a>
           <a href="../index.html#work">Work</a>
           <a href="../index.html#writing">Writing</a>
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a href="../index.html#contact">Get in touch</a>
         </nav>
       </div>
@@ -65,7 +87,7 @@
       <dl class="spec">
       <div>
         <dt>Role</dt>
-        <dd>Front-End Engineer</dd>
+        <dd>Frontend Developer – E-commerce</dd>
       </div>
       <div>
         <dt>Context</dt>
@@ -73,7 +95,7 @@
       </div>
       <div>
         <dt>Timeline</dt>
-        <dd>2021 – 2023</dd>
+        <dd>Jul 2021 – Mar 2024</dd>
       </div>
       </dl>
     </div>
@@ -81,7 +103,7 @@
 
   <section class="sheet will-animate">
     <figure class="shot">
-      <img src="../MiTienda.png" alt="MiTienda">
+      <img src="../assets/shots/mitienda.webp" width="1600" height="829" alt="MiTienda" fetchpriority="high">
     </figure>
   </section>
 
@@ -97,10 +119,10 @@
       <section class="will-animate">
         <h2>What I worked on</h2>
         <ul>
-          <li><span>Front-end feature development across the Ads &amp; Sponsorships product area.</span></li>
-          <li><span>Performance tuning on views that render large, frequently-updated product catalogs.</span></li>
-          <li><span>Refactors to reduce duplicated UI logic and make new ad surfaces cheaper to add.</span></li>
-          <li><span>Close collaboration with product and design on flows aimed at engagement and sales.</span></li>
+          <li><span>Designed and built the advertising module, which improved monetization and contributed to an estimated $2M increase in cash flow.</span></li>
+          <li><span>Interfaces for high-traffic product listing and checkout flows, built for usability and conversion.</span></li>
+          <li><span>Front-end performance work — code splitting, lazy loading and caching on high-load screens — plus interactive reporting interfaces.</span></li>
+          <li><span>Refactored legacy code, documented components in Storybook, and led the migration to a micro-frontend architecture.</span></li>
         </ul>
       </section>
       </div>
@@ -108,7 +130,7 @@
       <aside>
         <div class="panel will-animate">
           <p class="panel__title">Built with</p>
-          <div class="chips"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">RxJS</span><span class="chip">SCSS</span><span class="chip">Micro-frontends</span></div>
+          <div class="chips"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">RxJS</span><span class="chip">Micro-frontends</span><span class="chip">Storybook</span></div>
         </div>
 
         <div class="panel will-animate">

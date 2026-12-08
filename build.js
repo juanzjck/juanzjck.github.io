@@ -19,6 +19,46 @@ const path = require('path');
 const { categories, projects } = require('./data/projects');
 
 const ROOT = __dirname;
+const SITE = 'https://juanzjck.github.io';
+
+/* Instrument Sans ships as one variable woff2 for every weight, so a single
+   preload covers the whole family. The URL is versioned by Google (v4) — if
+   the font ever stops preloading, re-read it from the css2 stylesheet. */
+const FONT_PRELOAD = 'https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2';
+
+/* Real pixel size of an image, read from its header (PNG, JPEG, WebP), so every
+   <img> carries width/height and the browser reserves its box before it loads.
+   No dependency: the formats' headers are a few fixed offsets. */
+function imageSize(rel) {
+  const b = fs.readFileSync(path.join(ROOT, rel));
+  if (b.toString('ascii', 1, 4) === 'PNG') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = b.toString('ascii', 12, 16);
+    if (chunk === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (chunk === 'VP8L') return {
+      w: 1 + (((b[22] & 0x3f) << 8) | b[21]),
+      h: 1 + (((b[24] & 0x0f) << 10) | (b[23] << 2) | ((b[22] & 0xc0) >> 6)),
+    };
+    if (chunk === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length) {
+      const marker = b[i + 1];
+      const len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+        return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+      i += 2 + len;
+    }
+  }
+  throw new Error(`imageSize: unsupported or unreadable image ${rel}`);
+}
+
+const dims = rel => { const { w, h } = imageSize(rel); return ` width="${w}" height="${h}"`; };
+
+/* Link previews use a 1200×630 JPG per project (assets/og/<slug>.jpg) when one
+   exists — WebP isn't accepted everywhere previews are rendered. */
+const ogImageFor = slug => fs.existsSync(path.join(ROOT, 'assets/og', `${slug}.jpg`)) ? `assets/og/${slug}.jpg` : 'assets/og/home.jpg';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -41,7 +81,7 @@ function statusClass(badge = '') {
 
 /* ─── Shared chrome ─────────────────────────────────────────────── */
 
-function head({ title, description, depth }) {
+function head({ title, description, depth, url, image = 'assets/og/home.jpg' }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -50,9 +90,27 @@ function head({ title, description, depth }) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${SITE}/${url}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Juan Pablo Salazar">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${SITE}/${url}">
+  <meta property="og:image" content="${SITE}/${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${SITE}/${image}">
+
+  <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${up}assets/favicon-32.png" type="image/png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="${FONT_PRELOAD}" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link href="${up}assets/site.css" rel="stylesheet">
@@ -60,9 +118,10 @@ function head({ title, description, depth }) {
 }
 
 const NAV = [
-  { label: 'Services',   href: 'index.html#services' },
+  { label: 'What I bring', href: 'index.html#strengths' },
   { label: 'Experience', href: 'index.html#experience' },
   { label: 'Decisions', href: 'index.html#decisions' },
+  { label: 'With customers', href: 'index.html#deployed' },
   { label: 'Work',      href: 'index.html#work' },
   { label: 'Writing',   href: 'index.html#writing' },
 ];
@@ -80,12 +139,13 @@ function header({ depth }) {
           <span class="brand__mark">JS</span>
           <span>
             <span class="brand__name">Juan Pablo Salazar</span><br>
-            <span class="brand__role">Founding Engineer · New York</span>
+            <span class="brand__role">Software Engineer · New York</span>
           </span>
         </a>
 
         <nav class="nav">
 ${links}
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a class="btn" href="${up}index.html#contact">Get in touch</a>
         </nav>
 
@@ -97,6 +157,7 @@ ${links}
       <div id="drawer" class="drawer">
         <nav>
 ${links}
+          <a href="/resume.pdf">Résumé (PDF)</a>
           <a href="${up}index.html#contact">Get in touch</a>
         </nav>
       </div>
@@ -132,7 +193,7 @@ function projectCard(p, { depth }) {
   ].filter(Boolean).join(' ');
 
   const media = p.image
-    ? `        <img${imgClass ? ` class="${imgClass}"` : ''} src="${up}${p.image}" alt="${esc(p.title)}" loading="lazy">`
+    ? `        <img${imgClass ? ` class="${imgClass}"` : ''} src="${up}${p.image}"${dims(p.image)} alt="${esc(p.title)}" loading="lazy">`
     : `        <div class="card__plate">
           <span class="mark">${esc(p.title)}</span>
           <span class="sub">${esc(cat.title)}</span>
@@ -185,7 +246,7 @@ function categoryPage(cat) {
       </a>`;
   }).join('\n');
 
-  return `${head({ title: `${cat.title} – Juan Pablo Salazar`, description: cat.blurb, depth: 0 })}
+  return `${head({ title: `${cat.title} – Juan Pablo Salazar`, description: cat.blurb, depth: 0, url: `${cat.slug}.html` })}
 <body>
 
 ${header({ depth: 0 })}
@@ -251,10 +312,21 @@ function projectPage(p) {
     p.imagePosition === 'top' ? 'is-top' : '',
   ].filter(Boolean).join(' ');
 
-  const shot = p.image
+  // A demo video replaces the screenshot. preload="none" so the page never
+  // pulls the file until someone presses play; the poster stands in until then.
+  const shot = p.video
+    ? `  <section class="sheet will-animate">
+    <figure class="shot shot--video">
+      <video controls playsinline preload="none"${p.image ? ` poster="../${p.image}"` : ''} aria-label="${esc(p.videoCaption || p.title + ' demo')}">
+        <source src="../${p.video}" type="video/mp4">
+      </video>${p.videoCaption ? `
+      <figcaption>${esc(p.videoCaption)}</figcaption>` : ''}
+    </figure>
+  </section>\n\n`
+    : p.image
     ? `  <section class="sheet will-animate">
     <figure class="shot">
-      <img${imgClass ? ` class="${imgClass}"` : ''} src="../${p.image}" alt="${esc(p.title)}">
+      <img${imgClass ? ` class="${imgClass}"` : ''} src="../${p.image}"${dims(p.image)} alt="${esc(p.title)}" fetchpriority="high">
     </figure>
   </section>\n\n`
     : '';
@@ -305,7 +377,7 @@ ${s.bullets.map(b => `          <li><span>${esc(b)}</span></li>`).join('\n')}
       </a>`;
   };
 
-  return `${head({ title: `${p.title} – Juan Pablo Salazar`, description: p.tagline, depth: 1 })}
+  return `${head({ title: `${p.title} – Juan Pablo Salazar`, description: p.summary, depth: 1, url: `projects/${p.slug}.html`, image: ogImageFor(p.slug) })}
 <body>
 
 ${header({ depth: 1 })}
