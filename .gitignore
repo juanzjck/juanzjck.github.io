@@ -1,2 +1,11 @@
+# macOS
 .DS_Store
+
+# Local Claude Code permissions (machine-specific)
 .claude/settings.local.json
+
+# Full-size image originals; the site serves the derivatives in assets/img/
+_originals/
+
+# Résumé source — contains a phone number; publish the exported resume.pdf instead
+resume.tex
