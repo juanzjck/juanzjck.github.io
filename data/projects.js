@@ -54,7 +54,7 @@ const projects = [
     period: 'Jul 2021 – Mar 2024',
     badge: 'Rappi',
     badgeClass: 'bg-orange-500 text-white',
-    image: 'assets/shots/mitienda.webp',
+    image: 'assets/img/rappi-mitienda.webp',
     summary:
       'MiTienda is Rappi\'s storefront for merchants in Ecuador. I worked on the Ads & Sponsorships area — the surfaces where partners promote their products inside the app.',
     sections: [
@@ -81,7 +81,7 @@ const projects = [
     period: 'Jun – Jul 2021',
     badge: 'Factu EC',
     badgeClass: 'bg-blue-600 text-white',
-    image: 'assets/shots/factu.webp',
+    image: 'assets/img/factu-landing.webp',
     summary:
       'Factu is an electronic invoicing platform for Ecuadorian businesses. In a short engagement in mid-2021 I worked as PM and front-end developer: CRM tooling and automation for onboarding and lead follow-up, and upkeep of the Vue front end.',
     sections: [
@@ -107,7 +107,7 @@ const projects = [
     period: 'Jan 2015 – Feb 2016',
     badge: 'YaEsta',
     badgeClass: 'bg-emerald-600 text-white',
-    image: 'assets/shots/yaesta.webp',
+    image: 'assets/img/yaesta-logo.webp',
     imageFit: 'contain',
     summary:
       'YaEsta is an Ecuadorian e-commerce marketplace. I built its user interfaces with a focus on usability and responsive design, and produced social creatives to bring traffic in.',
@@ -132,7 +132,7 @@ const projects = [
     role: 'Full-Stack Owner',
     period: '2024',
     badge: 'Freelance',
-    image: 'assets/shots/mi-encarguito.webp',
+    image: 'assets/img/mi-encarguito.webp',
     summary:
       'An on-demand delivery platform. I developed and deployed the web application end to end — system architecture, backend, frontend and infrastructure.',
     sections: [
@@ -159,7 +159,7 @@ const projects = [
     period: 'Freelance',
     badge: 'Freelance',
     badgeClass: 'bg-indigo-600 text-white',
-    image: 'assets/shots/fz-seguros.webp',
+    image: 'assets/img/fz-seguros.webp',
     summary:
       'A marketing site for an insurance brokerage. Two jobs: explain the products clearly, and collect qualified leads without friction.',
     sections: [
@@ -184,7 +184,7 @@ const projects = [
     role: 'Developer & Store Operator',
     period: '2026 – present',
     badge: 'LIVE',
-    image: 'assets/shots/llama-corp.webp',
+    image: 'assets/img/llama-corp.webp',
     imagePosition: 'top',
     summary:
       'Llama Corp sells alpaca sweaters, hoodies and accessories knit by hand by women artisans in Ecuador and Peru, to customers in the United States. I built the store and keep running it — catalog, payments, shipping and the day-to-day work of a shop in season.',
@@ -249,7 +249,7 @@ const projects = [
     badge: 'NEW',
     badgeClass: 'bg-yellow-400 text-yellow-900',
     featured: true,
-    image: 'assets/shots/cajasmart.webp',
+    image: 'assets/img/cajasmart.webp',
     imagePosition: 'top',
     summary:
       'Cash and order management software for coffee shops and restaurants. I led a team of 5 developers on the web app, owned product planning and the end-to-end architecture, and coordinated development directly with active customers.',
@@ -286,7 +286,7 @@ const projects = [
     badgeClass: 'bg-green-500 text-white',
     tags: ['AI'],
     featured: true,
-    image: 'assets/shots/autojobfinder-mcp.webp',
+    image: 'assets/img/autojobfinder-mcp.webp',
     imagePosition: 'top',
     hero: { icon: 'fa-robot', gradient: 'from-indigo-600 to-violet-700' },
     summary:
@@ -317,7 +317,7 @@ const projects = [
     period: 'Sep 2026 – present',
     badge: 'Claude Vision',
     meta: [['Built for', 'PartGram (platform)']],
-    image: 'assets/shots/partgram-video-scoring.webp',
+    image: 'assets/img/video-scoring-review-card.webp',
     video: 'assets/partgram-scale-review.mp4',
     videoCaption: 'Demo, 1:56 — from building the campaign dataset to the AI review card and the recap video, narrated by me.',
     summary:
@@ -357,7 +357,7 @@ const projects = [
     badgeClass: 'bg-blue-600 text-white',
     tags: ['AI'],
     featured: true,
-    image: 'assets/shots/plantscanner.webp',
+    image: 'assets/img/plant-scanner.webp',
     summary:
       'A computer-vision system that detects plants from a photo and retrieves information about them, with a backend supporting a mobile app. I led a team of 3 engineers across research, development and delivery.',
     sections: [
@@ -385,7 +385,7 @@ const projects = [
     company: 'Personal',
     role: 'Developer',
     period: '2024',
-    image: 'assets/shots/what-to-watch.webp',
+    image: 'assets/img/what-to-watch.webp',
     summary:
       'A small React app for finding a movie by preference instead of by endless scrolling. Built to keep the UI clean and the search instant.',
     sections: [
@@ -409,7 +409,7 @@ const projects = [
     company: 'Personal',
     role: 'Developer',
     period: '2023',
-    image: 'assets/shots/product-management.webp',
+    image: 'assets/img/product-management.webp',
     summary:
       'A React interface for managing financial products — loans, cards, investments — with real-time updates. A small surface area used as an excuse to get the typing and state handling right.',
     sections: [
@@ -433,7 +433,7 @@ const projects = [
     company: 'Personal',
     role: 'Developer',
     period: '2024',
-    image: 'assets/shots/coffee-cashier.webp',
+    image: 'assets/img/coffee-cashier.webp',
     summary:
       'A cashier app for a coffee shop: take an order, ring it up, close the sale. It started as a weekend build and turned into the idea that became CajaSmart.',
     sections: [
@@ -461,7 +461,7 @@ const projects = [
     period: 'Nov 2024 – Jan 2025',
     featured: true,
     dark: true,
-    image: 'assets/shots/infernal-retribution.webp',
+    image: 'assets/img/infernal-retribution-cover.webp',
     ribbon: 'Funded · $10K',
     award: {
       icon: 'fa-award',

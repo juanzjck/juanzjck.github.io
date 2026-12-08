@@ -56,9 +56,9 @@ function imageSize(rel) {
 
 const dims = rel => { const { w, h } = imageSize(rel); return ` width="${w}" height="${h}"`; };
 
-/* Link previews use a 1200×630 JPG per project (assets/og/<slug>.jpg) when one
+/* Link previews use a 1200×630 JPG per project (assets/img/og/<slug>.jpg) when one
    exists — WebP isn't accepted everywhere previews are rendered. */
-const ogImageFor = slug => fs.existsSync(path.join(ROOT, 'assets/og', `${slug}.jpg`)) ? `assets/og/${slug}.jpg` : 'assets/og/home.jpg';
+const ogImageFor = slug => fs.existsSync(path.join(ROOT, 'assets/img/og', `${slug}.jpg`)) ? `assets/img/og/${slug}.jpg` : 'assets/img/og/home.jpg';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -81,7 +81,7 @@ function statusClass(badge = '') {
 
 /* ─── Shared chrome ─────────────────────────────────────────────── */
 
-function head({ title, description, depth, url, image = 'assets/og/home.jpg' }) {
+function head({ title, description, depth, url, image = 'assets/img/og/home.jpg' }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -105,8 +105,8 @@ function head({ title, description, depth, url, image = 'assets/og/home.jpg' }) 
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SITE}/${image}">
 
-  <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="${up}assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${up}assets/img/favicon-32.png" type="image/png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

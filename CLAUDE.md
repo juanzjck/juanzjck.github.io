@@ -72,7 +72,7 @@ Full-bleed dividers between text blocks on `index.html`. Each is an `<a>` to a c
 - **Two paths, one set of keyframes.** Chrome/Edge run it from CSS (`animation-timeline: view()`), entirely off the main thread. `site.js` detects `CSS.supports('animation-timeline: view()')` and only installs the rAF fallback when it's missing — it observes bands with IntersectionObserver so offscreen ones cost nothing. Change the travel distance in **both** places.
 - **The scrim is not optional.** These are full-page product screenshots that carry their own typography; left bright they compete with the caption and read as a second website. The image is pushed back (`grayscale(.55) brightness(.85)`) and `.band__scrim` lays a base tint across the whole band, going near-opaque over the bottom 30% where the caption sits. That's what makes one scrim work over both a light shot (CajaSmart) and dark key art (the game).
 
-**Band images are generated, not the originals.** `assets/band-*.jpg` are cropped-and-resampled from the full-page PNG exports: the band only ever shows the top ~460px, so shipping a 3024×10038 PNG sends ~5MB no one sees. The three JPEGs total 308KB against 10.2MB of source. Regenerate with Pillow — resize to 1600 wide, crop the top 42% of that width for tall shots, save JPEG q80 progressive. If you add a band, run the source through the same step; do not point `.band__media img` at a raw export.
+**Band images are generated, not the originals.** `assets/img/band-*.jpg` are cropped-and-resampled from the full-page PNG exports: the band only ever shows the top ~460px, so shipping a 3024×10038 PNG sends ~5MB no one sees. The three JPEGs total 308KB against 10.2MB of source. Regenerate with Pillow — resize to 1600 wide, crop the top 42% of that width for tall shots, save JPEG q80 progressive. If you add a band, run the source through the same step; do not point `.band__media img` at a raw export.
 
 Anchor targets rely on `[id] { scroll-margin-top: 5.5rem }` to clear the sticky masthead.
 
@@ -88,14 +88,14 @@ Fields consumed by `build.js` (per project in `data/projects.js`):
 - `badge` renders as a `.status` pill. `statusClass()` in `build.js` maps the value to a state — `LIVE`/`NEW` → `--live`, `IN DEV` → `--dev` — and anything else (a client name, a technique) stays a neutral pill. Add new state words to the `LIVE`/`DEV` sets rather than hard-coding a class.
 - Carried in the data but no longer read by `build.js`: `badgeClass`, `hero`, and each category's `accent` / `gradient`. Harmless; delete if you touch those entries. With no `image`, a project card falls back to `.card__plate` — the title on a blueprint grid.
 
-Images live at the repo root (e.g. `MiTienda.png`); `build.js` prefixes them with the correct `../` per page depth.
+Images live in `assets/img/`, named lowercase kebab-case (`plant-scanner.webp`, `infernal-retribution-cover.webp`); `image` paths in the data are relative to the repo root and `build.js` prefixes them with the correct `../` per page depth. Project screenshots are WebP, at most 1600px wide, made with sharp (`sharp(src).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 80 })`). Each project can also have a 1200×630 link-preview JPG at `assets/img/og/<slug>.jpg`; `build.js` uses it for `og:image` when present and falls back to `assets/img/og/home.jpg`. `build.js` reads every image's real size from its header and writes `width`/`height` on the `<img>`, so a new image needs no manual dimensions.
 
 Icons are Font Awesome 6 class names. `links[].icon` may be a bare `fa-*` solid name or a full `fa-brands fa-*` string — the generator detects the `fa-brands` prefix and skips adding `fa-solid`.
 
 ### Adding a project
 
 1. Append an entry to `projects` in `data/projects.js` with a unique `slug` and an existing `category` slug.
-2. Drop any screenshot at the repo root, reference it by filename in `image`.
+2. Convert the screenshot to WebP (≤1600px wide) into `assets/img/`, reference it as `assets/img/<name>.webp` in `image`; optionally add `assets/img/og/<slug>.jpg` (1200×630).
 3. `node build.js`.
 4. Optionally hand-add a card to `index.html` if it should be featured on the home page.
 
