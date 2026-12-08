@@ -631,7 +631,7 @@ a { color: inherit; }
 /* ─── Decision log ───────────────────────────────────────────── */
 
 .decisions { display: grid; gap: 1rem; }
-@media (min-width: 900px) { .decisions { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .decisions { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; } }
 
 .decision {
   background: var(--surface);
@@ -687,7 +687,8 @@ a { color: inherit; }
    users, funding, a live build, or a post-mortem worth reading. */
 
 .tier { display: grid; gap: 1rem; }
-@media (min-width: 900px) { .tier { grid-template-columns: repeat(2, 1fr); } }
+/* grid-auto-rows: 1fr — every row as tall as the section's tallest card, not just its row-mate. */
+@media (min-width: 900px) { .tier { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; } }
 
 .top-card {
   display: flex;
@@ -768,6 +769,7 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 /* ─── Cards ──────────────────────────────────────────────────── */
 
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+@media (min-width: 700px) { .grid { grid-auto-rows: 1fr; } }
 
 .card {
   display: flex;
