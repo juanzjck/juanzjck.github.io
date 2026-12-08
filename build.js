@@ -21,6 +21,18 @@ const { categories, projects } = require('./data/projects');
 const ROOT = __dirname;
 const SITE = 'https://juanzjck.github.io';
 
+/* Cache-busting. GitHub Pages serves assets with max-age=600 and no way to
+   change it, and browsers keep them longer than that heuristically. When the
+   HTML changes but a returning visitor's site.css/site.js is the old copy, new
+   markup renders against stale rules (the #now carousel collapsed into a
+   vertical list). Every reference carries ?v=<content hash>, so a changed file
+   is a new URL. index.html is hand-written, but these two URLs in it are
+   rewritten here too so the versions can never drift. */
+const crypto = require('crypto');
+const ASSET_V = Object.fromEntries(['site.css', 'site.js'].map(f => [f,
+  crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 8)]));
+const asset = (up, f) => `${up}assets/${f}?v=${ASSET_V[f]}`;
+
 /* Instrument Sans ships as one variable woff2 for every weight, so a single
    preload covers the whole family. The URL is versioned by Google (v4) — if
    the font ever stops preloading, re-read it from the css2 stylesheet. */
@@ -113,7 +125,7 @@ function head({ title, description, depth, url, image = 'assets/img/og/home.jpg'
   <link rel="preload" href="${FONT_PRELOAD}" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="${up}assets/site.css" rel="stylesheet">
+  <link href="${asset(up, 'site.css')}" rel="stylesheet">
 </head>`;
 }
 
@@ -145,7 +157,6 @@ function header({ depth }) {
 
         <nav class="nav">
 ${links}
-          <a href="/resume.pdf">Résumé (PDF)</a>
           <a class="btn" href="${up}index.html#contact">Get in touch</a>
         </nav>
 
@@ -157,7 +168,6 @@ ${links}
       <div id="drawer" class="drawer">
         <nav>
 ${links}
-          <a href="/resume.pdf">Résumé (PDF)</a>
           <a href="${up}index.html#contact">Get in touch</a>
         </nav>
       </div>
@@ -175,7 +185,7 @@ function footer({ depth }) {
 
   <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
 
-  <script src="${up}assets/site.js"></script>
+  <script src="${asset(up, 'site.js')}"></script>
 </body>
 </html>
 `;
@@ -455,5 +465,11 @@ for (const p of projects) {
   console.log(`  ✓ projects/${p.slug}.html`);
   count++;
 }
+
+const indexPath = path.join(ROOT, 'index.html');
+const index = fs.readFileSync(indexPath, 'utf8')
+  .replace(/assets\/(site\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, (_, f) => `${asset('', f)}"`);
+fs.writeFileSync(indexPath, index);
+console.log('  ✓ index.html (asset versions)');
 
 console.log(`\n${count} pages written.`);

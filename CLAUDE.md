@@ -27,7 +27,7 @@ The generator is idempotent; it overwrites its outputs every run. There is no de
 
 Both are shared-chrome compositions: `head()`, `header()`, `footer()`, and `projectCard()` are the reusable pieces. Every one of them takes a `depth` argument (0 for root pages, 1 for `projects/`) used to build `../` prefixes — pass it correctly or asset and nav links break on detail pages.
 
-**`index.html` is hand-written and NOT generated.** `build.js` never touches it. It duplicates a handful of project cards by hand and links into `projects/*.html`; when a project slug changes, those links must be updated manually. Keep its header/footer markup in sync with the strings in `build.js` if the shared chrome changes.
+**`index.html` is hand-written and NOT generated.** `build.js` touches it in exactly one way: it rewrites the `?v=<hash>` on its `assets/site.css` / `assets/site.js` URLs (content-hash cache-busting, because GitHub Pages caching can pair new HTML with a stale stylesheet). So **run `node build.js` after any change to `site.css` or `site.js`**, even if no data changed. It duplicates a handful of project cards by hand and links into `projects/*.html`; when a project slug changes, those links must be updated manually. Keep its header/footer markup in sync with the strings in `build.js` if the shared chrome changes.
 
 **`assets/site.css` + `assets/site.js` are shared by every page**, generated and hand-written alike. `site.js` is DOM-guarded throughout (`getElementById` + `?.`) and handles the footer year, the mobile drawer, the `.will-animate` → `.is-in` scroll reveal, back-to-top, the hero particle field, the band parallax fallback, and the `#now` carousel controls. Nothing on the page depends on JS to be readable.
 
