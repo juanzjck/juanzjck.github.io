@@ -93,29 +93,70 @@ function statusClass(badge = '') {
 
 /* ─── Shared chrome ─────────────────────────────────────────────── */
 
-function head({ title, description, depth, url, image = 'assets/img/og/home.jpg' }) {
+/* ─── SEO helpers ───────────────────────────────────────────────── */
+
+/* Search engines cut meta descriptions at ~155–160 characters. Long summaries
+   are trimmed at a word boundary so the snippet ends cleanly instead of being
+   chopped mid-word by the results page. The full text stays on the page. */
+function metaDescription(s, max = 158) {
+  const text = String(s).replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '') + '…';
+}
+
+/* JSON-LD block. `<` is escaped so no string in the data can close the
+   <script> element early. */
+const jsonLd = obj =>
+  `  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
+const PERSON_ID = `${SITE}/#person`;
+
+/* `company` doubles as a context label ("Freelance", "Side project"). Only a
+   real organization name belongs in structured data. */
+const NOT_ORGS = new Set(['client', 'freelance', 'side project', 'open source', 'capstone project', 'personal']);
+const isOrg = c => !!c && !NOT_ORGS.has(String(c).trim().toLowerCase());
+
+const breadcrumbs = trail => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, url], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: `${SITE}/${url}`,
+  })),
+});
+
+/* Theme color matches --ink in site.css: the browser chrome on mobile. */
+const THEME_COLOR = '#0B1A33';
+
+function head({ title, description, depth, url, image = 'assets/img/og/home.jpg', imageAlt = 'Juan Pablo Salazar – Software Engineer', type = 'website', schema = null, robots = null }) {
   const up = '../'.repeat(depth);
+  const desc = metaDescription(description);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}" />
-  <link rel="canonical" href="${SITE}/${url}">
+  <meta name="description" content="${esc(desc)}" />
+  <meta name="author" content="Juan Pablo Salazar">
+  <meta name="theme-color" content="${THEME_COLOR}">
+${robots ? `  <meta name="robots" content="${robots}">\n` : ''}  <link rel="canonical" href="${SITE}/${url}">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="Juan Pablo Salazar">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:description" content="${esc(desc)}">
   <meta property="og:url" content="${SITE}/${url}">
   <meta property="og:image" content="${SITE}/${image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
-  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SITE}/${image}">
+  <meta name="twitter:image:alt" content="${esc(imageAlt)}">
+${schema ? jsonLd(schema) + '\n' : ''}
 
   <link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="${up}assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -256,7 +297,32 @@ function categoryPage(cat) {
       </a>`;
   }).join('\n');
 
-  return `${head({ title: `${cat.title} – Juan Pablo Salazar`, description: cat.blurb, depth: 0, url: `${cat.slug}.html` })}
+  const catSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE}/${cat.slug}.html`,
+        url: `${SITE}/${cat.slug}.html`,
+        name: `${cat.title} – Juan Pablo Salazar`,
+        description: cat.blurb,
+        author: { '@id': PERSON_ID },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: list.map((p, i) => ({
+            '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE}/projects/${p.slug}.html`,
+          })),
+        },
+      },
+      breadcrumbs([['Home', ''], [cat.title, `${cat.slug}.html`]]),
+    ],
+  };
+
+  return `${head({
+    title: `${cat.title} – Software Projects | Juan Pablo Salazar`,
+    description: `${cat.blurb} ${list.length} project${plural(list.length)} by Juan Pablo Salazar, software engineer in New York.`,
+    depth: 0, url: `${cat.slug}.html`, schema: catSchema,
+  })}
 <body>
 
 ${header({ depth: 0 })}
@@ -387,7 +453,32 @@ ${s.bullets.map(b => `          <li><span>${esc(b)}</span></li>`).join('\n')}
       </a>`;
   };
 
-  return `${head({ title: `${p.title} – Juan Pablo Salazar`, description: p.summary, depth: 1, url: `projects/${p.slug}.html`, image: ogImageFor(p.slug) })}
+  const pageUrl = `${SITE}/projects/${p.slug}.html`;
+  const projSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#work`,
+        url: pageUrl,
+        name: p.title,
+        headline: p.tagline,
+        description: p.summary,
+        image: `${SITE}/${p.image || ogImageFor(p.slug)}`,
+        keywords: (p.tech || []).join(', '),
+        genre: cat.title,
+        author: { '@id': PERSON_ID },
+        ...(isOrg(p.company) ? { sourceOrganization: { '@type': 'Organization', name: p.company } } : {}),
+      },
+      breadcrumbs([['Home', ''], [cat.title, `${cat.slug}.html`], [p.title, `projects/${p.slug}.html`]]),
+    ],
+  };
+
+  return `${head({
+    title: `${p.title} – Case Study | Juan Pablo Salazar`,
+    description: p.summary, depth: 1, url: `projects/${p.slug}.html`,
+    image: ogImageFor(p.slug), imageAlt: `${p.title} – ${p.tagline}`, type: 'article', schema: projSchema,
+  })}
 <body>
 
 ${header({ depth: 1 })}
@@ -450,6 +541,37 @@ ${footer({ depth: 1 })}`;
 }
 
 
+/* ─── 404 ───────────────────────────────────────────────────────── */
+
+function notFoundPage() {
+  const page = head({
+    title: 'Page not found – Juan Pablo Salazar',
+    description: 'This page does not exist. Browse the portfolio of Juan Pablo Salazar, software engineer in New York.',
+    depth: 0, url: '404.html', robots: 'noindex, follow',
+  });
+  // Root-absolute: this page is served at whatever path was missing.
+  const abs = html => html.replace(/(href|src)="(?!https?:|#|\/)/g, '$1="/');
+  return abs(`${page}
+<body>
+
+${header({ depth: 0 })}
+
+  <section class="sheet doc-head">
+    <div class="intro" style="margin-top:1.25rem">
+      <p class="eyebrow">404</p>
+      <h1 class="h1">This page doesn't exist.</h1>
+      <p class="lede" style="margin-top:1.1rem;max-width:54ch">The link may be old, or the page moved. Everything on the site is one click from here.</p>
+      <div class="btn-row" style="margin-top:1.5rem">
+        <a class="btn" href="index.html">Back to home</a>
+${categories.map(c => `        <a class="btn btn--ghost" href="${c.slug}.html">${esc(c.title)}</a>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${footer({ depth: 0 })}`);
+}
+
+
 /* ─── Run ───────────────────────────────────────────────────────── */
 
 fs.mkdirSync(path.join(ROOT, 'projects'), { recursive: true });
@@ -465,6 +587,23 @@ for (const p of projects) {
   console.log(`  ✓ projects/${p.slug}.html`);
   count++;
 }
+
+/* 404 page. GitHub Pages serves /404.html for any missing path, so asset
+   and nav links are root-absolute here (the page can render at any depth). */
+fs.writeFileSync(path.join(ROOT, '404.html'), notFoundPage());
+console.log('  ✓ 404.html');
+
+/* sitemap.xml + robots.txt. Every indexable page, home first. No <lastmod>:
+   a build-time date would change on every run and tell crawlers nothing. */
+const urls = ['', ...categories.map(c => `${c.slug}.html`), ...projects.map(p => `projects/${p.slug}.html`)];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}
+</urlset>
+`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`  ✓ sitemap.xml (${urls.length} URLs), robots.txt`);
 
 const indexPath = path.join(ROOT, 'index.html');
 const index = fs.readFileSync(indexPath, 'utf8')
