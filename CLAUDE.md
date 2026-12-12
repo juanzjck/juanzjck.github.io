@@ -36,9 +36,10 @@ Both are shared-chrome compositions: `head()`, `header()`, `footer()`, and `proj
 
 ### Design system
 
-The direction is a **control surface**: precise light UI, layered neutral surfaces, one accent, and data that reads as instrumentation. It exists to make the case for judgment and seniority, not just output.
+The direction is a **control surface**: precise dark-blue UI, layered navy surfaces, one accent, and data that reads as instrumentation. It exists to make the case for judgment and seniority, not just output.
 
-- **One accent.** `--accent` (dark blue `#1E3A8A`) is the only chroma in the system; `--ink` is a deep navy (`#0B1A33`) and the neutrals carry a slight blue cast. The particle colors in `site.js` (`INK`, `ACCENT`) and `favicon.svg` mirror these tokens — change them together. `--live` / `--dev` / `--closed` are *status* colors reserved for real state and always shipped with a text label inside `.status` — never color alone, never reused as decoration. Categories are distinguished by label, never by hue.
+- **Dark blue theme.** `--bg` `#0A1628` / `--surface` `#0F1F3A` / `--inset` `#142848` are layered navy; `--ink` (`#E8EEF8`) is the *light* text color, so never use `var(--ink)` as a fill. Filled dark-blue surfaces (primary `.btn`, `.brand__mark`, the contact `.slip`) use `--navy` / `--navy-2`; the parallax bands and video letterbox use `--deep`. Every text token passes WCAG AA on all three surfaces.
+- **One accent.** `--accent` (light blue `#8AB0FF`, readable as text on navy) is the only chroma in the system. The particle colors in `site.js` (`INK`, `ACCENT`) and `THEME_COLOR` in `build.js` / `theme-color` in `index.html` mirror these tokens — change them together. `--live` / `--dev` / `--closed` are *status* colors reserved for real state and always shipped with a text label inside `.status` — never color alone, never reused as decoration. Categories are distinguished by label, never by hue.
 - **`.panel` is the base surface** — `--surface` on a 1px `--line` border at `--r` radius, no heavy shadow. `--shadow` appears only on hover. Depth comes from layering and borders, not drop shadows.
 - **Tabular figures everywhere numbers appear** (`.stat__val`, `.tool__yrs`, `.matrix .when`) via IBM Plex Mono + `tabular-nums`. Prose is Instrument Sans.
 
@@ -65,7 +66,7 @@ A drifting particle network behind the hero, with links between near neighbours 
 - **Sized from `getBoundingClientRect()` × DPR** (capped at 2), with `ctx.setTransform(dpr,...)` so drawing code stays in CSS pixels and the render is sharp on retina. Resizing is debounced.
 - **Skipped entirely under `prefers-reduced-motion`,** and the rAF loop is parked by an IntersectionObserver whenever the hero is off screen.
 - **Line drawing is batched.** ~100 particles is ~5,000 pairs per frame; a `beginPath`/`stroke` per pair is thousands of draw calls. Pairs are rejected on *squared* distance (no `sqrt` on the misses), then bucketed into 4 opacity tiers and stroked as one path each — 4 draw calls per frame instead of thousands. Keep that shape if you touch it.
-- Colors come from the tokens (ink, one accent in four). A rainbow `hsl()` fill would break the one-accent rule and vanish against the light hero.
+- Colors come from the tokens (ink, one accent in four). A rainbow `hsl()` fill would break the one-accent rule.
 
 ### Parallax bands (`.band`)
 

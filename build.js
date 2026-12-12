@@ -125,7 +125,7 @@ const breadcrumbs = trail => ({
 });
 
 /* Theme color matches --ink in site.css: the browser chrome on mobile. */
-const THEME_COLOR = '#0B1A33';
+const THEME_COLOR = '#0A1628';
 
 function head({ title, description, depth, url, image = 'assets/img/og/home.jpg', imageAlt = 'Juan Pablo Salazar – Software Engineer', type = 'website', schema = null, robots = null }) {
   const up = '../'.repeat(depth);

@@ -4,25 +4,32 @@
    ════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Surfaces & ink */
-  --bg:        #F4F6FA;
-  --surface:   #FFFFFF;
-  --inset:     #ECF0F7;
-  --ink:       #0B1A33;   /* deep navy: text, primary buttons, dark bands */
-  --ink-2:     #3A4862;
-  --muted:     #5A6780;   /* AA on --bg, --surface and --inset (checked) */
-  --line:      #DFE5EE;
-  --line-2:    #C5CFDD;
+  color-scheme: dark;
 
-  /* The single accent. Everything else is neutral. */
-  --accent:    #1E3A8A;   /* dark blue */
-  --accent-2:  #172C6B;
-  --wash:      #E5EBF7;
+  /* Surfaces & ink. Dark blue theme: layered navy surfaces, light ink. */
+  --bg:        #0A1628;
+  --surface:   #0F1F3A;
+  --inset:     #142848;
+  --ink:       #E8EEF8;   /* primary text */
+  --ink-2:     #B8C4D9;
+  --muted:     #8D9BB5;   /* AA on --bg, --surface and --inset (checked) */
+  --line:      #1F3459;
+  --line-2:    #2E4A78;
+
+  /* The single accent. Light enough to read as text on navy. */
+  --accent:    #8AB0FF;
+  --accent-2:  #B3CBFF;
+  --wash:      #1A3260;
+
+  /* Filled dark-blue surfaces: primary buttons, brand mark, contact slip. */
+  --navy:      #1E3A8A;
+  --navy-2:    #2849A6;
+  --deep:      #050D1A;   /* behind the parallax bands */
 
   /* Status. Reserved for real state — never decoration. */
-  --live:      #0E7C66;
-  --dev:       #8A5A0B;
-  --closed:    #6B7683;
+  --live:      #4FD1A5;
+  --dev:       #F0B45A;
+  --closed:    #8D9BB5;
 
   --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -31,7 +38,7 @@
   --r:  10px;
   --r-s: 6px;
 
-  --shadow: 0 1px 2px rgba(11,26,51,.04), 0 8px 24px -12px rgba(11,26,51,.16);
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 28px -12px rgba(0,0,0,.6);
 
   --step-0: 1rem;
   --step-1: 1.0625rem;
@@ -145,15 +152,15 @@ a { color: inherit; }
   text-decoration: none;
   padding: .7rem 1.1rem;
   border-radius: var(--r-s);
-  border: 1px solid var(--ink);
-  background: var(--ink);
+  border: 1px solid var(--navy-2);
+  background: var(--navy);
   color: #fff;
   transition: background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
 }
-.btn:hover { background: #1B222B; box-shadow: var(--shadow); transform: translateY(-1px); }
+.btn:hover { background: var(--navy-2); box-shadow: var(--shadow); transform: translateY(-1px); }
 
 .btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--line-2); }
-.btn--ghost:hover { background: var(--surface); border-color: var(--ink); }
+.btn--ghost:hover { background: var(--inset); border-color: var(--accent); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: .65rem; }
 
@@ -184,7 +191,7 @@ a { color: inherit; }
 }
 .status--live   { color: var(--live);   border-color: color-mix(in srgb, var(--live) 32%, var(--line)); background: var(--wash); }
 .status--dev,
-.status--award  { color: var(--dev);    border-color: color-mix(in srgb, var(--dev) 30%, var(--line));  background: #FBF3E6; }
+.status--award  { color: var(--dev);    border-color: color-mix(in srgb, var(--dev) 30%, var(--line));  background: color-mix(in srgb, var(--dev) 12%, var(--surface)); }
 .status--closed { color: var(--closed); }
 
 /* ─── Chips ──────────────────────────────────────────────────── */
@@ -241,7 +248,7 @@ a { color: inherit; }
   width: 2rem; height: 2rem;
   display: grid; place-items: center;
   border-radius: var(--r-s);
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
   font-family: var(--mono);
   font-size: .7rem;
@@ -268,7 +275,7 @@ a { color: inherit; }
 /* `.nav a` (0,1,1) outranks `.btn` (0,1,0), so the button's white has to be
    restated here or the label renders dark-on-dark. */
 .nav .btn { margin-left: .5rem; padding: .5rem .9rem; font-size: .85rem; color: #fff; }
-.nav .btn:hover { background: #1B222B; color: #fff; }
+.nav .btn:hover { background: var(--navy-2); color: #fff; }
 
 .menu-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -464,7 +471,7 @@ a { color: inherit; }
 .ticket-wrap {
   filter:
     drop-shadow(0 0 .5px var(--line-2))
-    drop-shadow(0 12px 22px rgba(11,26,51,.07));
+    drop-shadow(0 12px 22px rgba(0,0,0,.35));
 }
 
 .ticket {
@@ -837,7 +844,7 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
   display: block;
   overflow: hidden;
   height: clamp(220px, 28vw, 380px);
-  background: var(--ink);
+  background: var(--deep);
   border-block: 1px solid var(--line);
   text-decoration: none;
   isolation: isolate;
@@ -870,10 +877,10 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(11,26,51,.96) 0%,
-    rgba(11,26,51,.92) 30%,   /* the caption lives inside this band — keep it near-opaque */
-    rgba(11,26,51,.70) 60%,
-    rgba(11,26,51,.56) 100%
+    rgba(5,13,26,.96) 0%,
+    rgba(5,13,26,.92) 30%,   /* the caption lives inside this band — keep it near-opaque */
+    rgba(5,13,26,.70) 60%,
+    rgba(5,13,26,.56) 100%
   );
 }
 
@@ -980,7 +987,7 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 /* ─── Contact ────────────────────────────────────────────────── */
 
 .slip {
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
   border-radius: var(--r);
   padding: clamp(1.75rem, 4vw, 3rem);
@@ -1058,7 +1065,7 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 .shot { margin: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); }
 .shot img { width: 100%; }
 .shot img.is-contain { object-fit: contain; padding: 2rem; }
-.shot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+.shot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--deep); }
 .shot figcaption { padding: .8rem 1.1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 
 .case { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }

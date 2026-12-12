@@ -99,8 +99,8 @@ if (heroCanvas && !reducedMotion.matches) {
   const DENSITY = 1 / 11000;   // particles per px² — keeps phones honest
   const MAX_PARTICLES = 110;
 
-  const INK = '11, 26, 51';
-  const ACCENT = '30, 58, 138';
+  const INK = '200, 214, 240';
+  const ACCENT = '138, 176, 255';
 
   let particles = [];
   let w = 0, h = 0, frame = null;
