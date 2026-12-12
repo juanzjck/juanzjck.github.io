@@ -5,19 +5,19 @@
 
 :root {
   /* Surfaces & ink */
-  --bg:        #F6F7F9;
+  --bg:        #F4F6FA;
   --surface:   #FFFFFF;
-  --inset:     #F0F2F5;
-  --ink:       #0C1116;
-  --ink-2:     #414B57;
-  --muted:     #636E7B;   /* AA: 4.8:1 on --bg, 5.2:1 on --surface, 4.6:1 on --inset */
-  --line:      #E3E7EC;
-  --line-2:    #CBD2DB;
+  --inset:     #ECF0F7;
+  --ink:       #0B1A33;   /* deep navy: text, primary buttons, dark bands */
+  --ink-2:     #3A4862;
+  --muted:     #5A6780;   /* AA on --bg, --surface and --inset (checked) */
+  --line:      #DFE5EE;
+  --line-2:    #C5CFDD;
 
   /* The single accent. Everything else is neutral. */
-  --accent:    #0E7C66;
-  --accent-2:  #0A5F4E;
-  --wash:      #E7F2EF;
+  --accent:    #1E3A8A;   /* dark blue */
+  --accent-2:  #172C6B;
+  --wash:      #E5EBF7;
 
   /* Status. Reserved for real state — never decoration. */
   --live:      #0E7C66;
@@ -31,7 +31,7 @@
   --r:  10px;
   --r-s: 6px;
 
-  --shadow: 0 1px 2px rgba(12,17,22,.04), 0 8px 24px -12px rgba(12,17,22,.16);
+  --shadow: 0 1px 2px rgba(11,26,51,.04), 0 8px 24px -12px rgba(11,26,51,.16);
 
   --step-0: 1rem;
   --step-1: 1.0625rem;
@@ -464,7 +464,7 @@ a { color: inherit; }
 .ticket-wrap {
   filter:
     drop-shadow(0 0 .5px var(--line-2))
-    drop-shadow(0 12px 22px rgba(12,17,22,.07));
+    drop-shadow(0 12px 22px rgba(11,26,51,.07));
 }
 
 .ticket {
@@ -870,10 +870,10 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(12,17,22,.96) 0%,
-    rgba(12,17,22,.92) 30%,   /* the caption lives inside this band — keep it near-opaque */
-    rgba(12,17,22,.70) 60%,
-    rgba(12,17,22,.56) 100%
+    rgba(11,26,51,.96) 0%,
+    rgba(11,26,51,.92) 30%,   /* the caption lives inside this band — keep it near-opaque */
+    rgba(11,26,51,.70) 60%,
+    rgba(11,26,51,.56) 100%
   );
 }
 

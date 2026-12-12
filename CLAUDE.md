@@ -22,8 +22,11 @@ The generator is idempotent; it overwrites its outputs every run. There is no de
 
 **`build.js` generates two page types from that data:**
 
+- `404.html`, `sitemap.xml` and `robots.txt` at the root — the 404 page uses root-absolute links (GitHub Pages serves it at any missing path) and is `noindex`; the sitemap lists home, every category and every project.
 - `<category>.html` at the root — one per entry in `categories` (`work-cases.html`, `products.html`, `lab.html`, `games.html`). Each lists the projects whose `category` matches its `slug`.
 - `projects/<slug>.html` — one per project, with prev/next links derived from position within its category.
+
+**SEO.** `head()` writes canonical, Open Graph/Twitter tags (with image alt), `theme-color`, and a JSON-LD block: `CollectionPage` + `BreadcrumbList` on category pages, `CreativeWork` + `BreadcrumbList` on project pages, all pointing at the `Person` (`#person`) declared in `index.html`'s hand-written JSON-LD. Meta descriptions go through `metaDescription()`, which trims to ~158 chars at a word boundary — the page copy itself is untouched.
 
 Both are shared-chrome compositions: `head()`, `header()`, `footer()`, and `projectCard()` are the reusable pieces. Every one of them takes a `depth` argument (0 for root pages, 1 for `projects/`) used to build `../` prefixes — pass it correctly or asset and nav links break on detail pages.
 
@@ -35,7 +38,7 @@ Both are shared-chrome compositions: `head()`, `header()`, `footer()`, and `proj
 
 The direction is a **control surface**: precise light UI, layered neutral surfaces, one accent, and data that reads as instrumentation. It exists to make the case for judgment and seniority, not just output.
 
-- **One accent.** `--accent` (deep teal `#0E7C66`) is the only chroma in the system. `--live` / `--dev` / `--closed` are *status* colors reserved for real state and always shipped with a text label inside `.status` — never color alone, never reused as decoration. Categories are distinguished by label, never by hue.
+- **One accent.** `--accent` (dark blue `#1E3A8A`) is the only chroma in the system; `--ink` is a deep navy (`#0B1A33`) and the neutrals carry a slight blue cast. The particle colors in `site.js` (`INK`, `ACCENT`) and `favicon.svg` mirror these tokens — change them together. `--live` / `--dev` / `--closed` are *status* colors reserved for real state and always shipped with a text label inside `.status` — never color alone, never reused as decoration. Categories are distinguished by label, never by hue.
 - **`.panel` is the base surface** — `--surface` on a 1px `--line` border at `--r` radius, no heavy shadow. `--shadow` appears only on hover. Depth comes from layering and borders, not drop shadows.
 - **Tabular figures everywhere numbers appear** (`.stat__val`, `.tool__yrs`, `.matrix .when`) via IBM Plex Mono + `tabular-nums`. Prose is Instrument Sans.
 
