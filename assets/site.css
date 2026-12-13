@@ -207,7 +207,10 @@ a { color: inherit; }
   border-radius: var(--r-s);
   padding: .22rem .5rem;
   white-space: nowrap;
+  max-width: 100%;
 }
+/* A chip longer than the column wraps instead of pushing the page sideways. */
+@media (max-width: 520px) { .chip { white-space: normal; overflow-wrap: anywhere; } }
 
 /* ─── Panel: the base surface everything sits on ─────────────── */
 
@@ -613,6 +616,41 @@ a { color: inherit; }
 }
 .matrix td:not(:first-child):not(:last-child) { text-align: center; }
 
+/* Phones: six columns don't fit, and a sideways-scrolling table hides
+   Team and Years with no cue. Each role becomes a stacked block — years,
+   role, then the four ownership cells with their column name above. */
+@media (max-width: 640px) {
+  .matrix table { min-width: 0; }
+  .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .matrix table, .matrix tbody { display: block; }
+  .matrix tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .matrix tbody tr:last-child { border-bottom: 0; }
+  .matrix th, .matrix td { padding: 0; border-bottom: 0; }
+  .matrix td.when { grid-row: 1; grid-column: 1 / -1; margin-bottom: .35rem; }
+  .matrix th[scope="row"] { grid-row: 2; grid-column: 1 / -1; margin-bottom: .85rem; }
+  .matrix .did { max-width: none; }
+  .matrix td[data-label] {
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+  }
+  .matrix td[data-label]::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
 /* The cell mark. Filled = owned; a ring = not part of the role. */
 .cell {
   display: inline-block;
@@ -767,10 +805,11 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 .row:hover { background: var(--inset); }
 .row:hover .row__go { color: var(--accent); transform: translateX(3px); }
 
-.row__name { font-size: var(--step-1); font-weight: 600; letter-spacing: -.02em; }
+.row__name { grid-column: 1; font-size: var(--step-1); font-weight: 600; letter-spacing: -.02em; }
 .row__blurb { grid-column: 1; margin: 0; font-size: .9rem; color: var(--muted); max-width: 62ch; }
-.row__meta { grid-row: 1 / span 2; display: flex; align-items: center; gap: 1rem; }
+.row__meta { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 1rem; }
 .row__count { font-family: var(--mono); font-size: .74rem; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+@media (max-width: 520px) { .row__meta { grid-row: 1; } .row__blurb { grid-column: 1 / -1; } }
 .row__go { color: var(--muted); transition: color .15s ease, transform .15s ease; }
 
 /* ─── Cards ──────────────────────────────────────────────────── */
