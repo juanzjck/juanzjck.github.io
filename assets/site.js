@@ -21,6 +21,13 @@ menuBtn?.addEventListener('click', () => {
 
 drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 
+// The drawer floats over the page, so a tap outside it should close it.
+document.addEventListener('click', (e) => {
+  if (menuBtn?.getAttribute('aria-expanded') !== 'true') return;
+  if (drawer.contains(e.target) || menuBtn.contains(e.target)) return;
+  closeDrawer();
+});
+
 // ─── Scroll reveal ──────────────────────────────
 // Styles are local now, so a single observer pass measures a settled layout.
 const targets = document.querySelectorAll('.will-animate');
