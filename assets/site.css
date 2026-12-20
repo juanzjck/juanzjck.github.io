@@ -1023,6 +1023,18 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 .post__title { font-size: var(--step-1); font-weight: 600; letter-spacing: -.02em; margin: 0; transition: color .15s ease; }
 .post__dek { margin: .35rem 0 0; font-size: .9rem; color: var(--muted); max-width: 68ch; }
 
+/* ─── Publications (research) ────────────────────────────────── */
+
+.pub { padding: 1.15rem 0 0; border-top: 1px solid var(--line); }
+.pub__title { font-size: var(--step-1); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; margin: 0; max-width: 40ch; }
+.pub__authors { margin: .55rem 0 0; font-size: .9rem; color: var(--ink-2); }
+.pub__me { color: var(--ink); font-weight: 600; }
+.pub__venue { margin: .3rem 0 0; font-size: .85rem; color: var(--muted); max-width: 68ch; }
+.pub__venue cite { font-style: italic; }
+.pub__links { margin-top: 1.15rem; }
+#research .fact__v { min-width: 0; overflow-wrap: anywhere; }
+#research .fact__v a { color: var(--accent); text-underline-offset: .2em; }
+
 /* ─── Contact ────────────────────────────────────────────────── */
 
 .slip {
