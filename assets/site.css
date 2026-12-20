@@ -291,8 +291,22 @@ a { color: inherit; }
 }
 @media (min-width: 1040px) { .menu-btn { display: none; } }
 
-.drawer { overflow: hidden; max-height: 0; transition: max-height .28s ease; }
-.drawer nav { display: flex; flex-direction: column; padding-bottom: 1rem; }
+/* The drawer overlays the page instead of sitting in the sticky header's
+   flow. In flow, its height was part of the document: a menu tap scrolled
+   with the drawer open, then the drawer collapsed and the page jumped
+   ~350px past the section. Absolute (to the sticky .masthead) keeps the
+   page still while it opens and closes. */
+.drawer {
+  position: absolute;
+  top: 100%; left: 0; right: 0;
+  padding-inline: 1.25rem;
+  background: var(--bg);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .28s ease;
+}
+@media (min-width: 800px) { .drawer { padding-inline: 2.5rem; } }
+.drawer nav { display: flex; flex-direction: column; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .drawer a { text-decoration: none; font-weight: 500; padding: .7rem .25rem; border-top: 1px solid var(--line); }
 
 /* ─── Hero ───────────────────────────────────────────────────── */
