@@ -1133,12 +1133,13 @@ a.top-card:hover .top-card__foot .arr { transform: translateX(3px); }
 .shot video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--deep); }
 .shot figcaption { padding: .8rem 1.1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .shot--vertical video { aspect-ratio: 9 / 16; }
-/* 256:81 is 16/9 over 9/16, so both videos come out the same height. */
-.shot-pair { display: grid; gap: 1rem; }
-.shot-pair .shot--vertical { width: min(100%, 20rem); margin-inline: auto; }
-@media (min-width: 760px) {
-  .shot-pair { grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); align-items: start; }
-  .shot-pair .shot--vertical { width: auto; margin: 0; }
+/* One cut per device: vertical on phones, widescreen elsewhere. The height
+   clause keeps a phone on the vertical cut when it is turned sideways, so
+   rotating never hides a video that is playing. */
+.shot-pair .shot--vertical { display: none; max-width: 24rem; margin-inline: auto; }
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  .shot-pair .shot { display: none; }
+  .shot-pair .shot--vertical { display: block; }
 }
 
 .case { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }

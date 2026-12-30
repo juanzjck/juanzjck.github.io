@@ -390,7 +390,7 @@ function projectPage(p) {
 
   // A demo video replaces the screenshot. preload="none" so the page never
   // pulls the file until someone presses play; the poster stands in until then.
-  // An optional vertical cut sits beside it, at the same height.
+  // An optional vertical cut takes its place on phones (see .shot-pair).
   const vertical = p.video && p.videoVertical
     ? `
     <figure class="shot shot--video shot--vertical">
