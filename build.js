@@ -390,14 +390,24 @@ function projectPage(p) {
 
   // A demo video replaces the screenshot. preload="none" so the page never
   // pulls the file until someone presses play; the poster stands in until then.
+  // An optional vertical cut sits beside it, at the same height.
+  const vertical = p.video && p.videoVertical
+    ? `
+    <figure class="shot shot--video shot--vertical">
+      <video controls playsinline preload="none"${p.videoVerticalPoster ? ` poster="../${p.videoVerticalPoster}"` : ''} aria-label="${esc(p.videoVerticalCaption || p.title + ' vertical video')}">
+        <source src="../${p.videoVertical}" type="video/mp4">
+      </video>${p.videoVerticalCaption ? `
+      <figcaption>${esc(p.videoVerticalCaption)}</figcaption>` : ''}
+    </figure>`
+    : '';
   const shot = p.video
-    ? `  <section class="sheet will-animate">
+    ? `  <section class="sheet will-animate${vertical ? ' shot-pair' : ''}">
     <figure class="shot shot--video">
       <video controls playsinline preload="none"${p.image ? ` poster="../${p.image}"` : ''} aria-label="${esc(p.videoCaption || p.title + ' demo')}">
         <source src="../${p.video}" type="video/mp4">
       </video>${p.videoCaption ? `
       <figcaption>${esc(p.videoCaption)}</figcaption>` : ''}
-    </figure>
+    </figure>${vertical}
   </section>\n\n`
     : p.image
     ? `  <section class="sheet will-animate">

@@ -462,6 +462,11 @@ const projects = [
     featured: true,
     dark: true,
     image: 'assets/img/infernal-retribution-cover.webp',
+    video: 'assets/infernal-retribution-trailer.mp4',
+    videoCaption: 'Prototype trailer, 1:04 — work in progress, everything may change.',
+    videoVertical: 'assets/infernal-retribution-trailer-vertical.mp4',
+    videoVerticalPoster: 'assets/img/infernal-retribution-trailer-vertical.webp',
+    videoVerticalCaption: 'Vertical cut, 0:59.',
     ribbon: 'Funded · $10K',
     award: {
       icon: 'fa-award',
